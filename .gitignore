@@ -1,0 +1,13 @@
+# Binaries & archives
+cloudflared.exe
+*.zip
+
+# Runtime logs & temp URLs
+tunnel.log
+PUBLIC_URL.txt
+*.log
+
+# Dependencies & OS files
+node_modules/
+.DS_Store
+Thumbs.db

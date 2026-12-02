@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  confession-app:
+    build: .
+    container_name: confession-web
+    restart: always
+    ports:
+      - "80:80"
+    environment:
+      - PORT=80
+      - DISABLE_TUNNEL=true
+      - NODE_ENV=production

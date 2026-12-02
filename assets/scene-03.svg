@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <linearGradient id="sky-03" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19042b" />
+      <stop offset="45%" stop-color="#4a1042" />
+      <stop offset="80%" stop-color="#992858" />
+      <stop offset="100%" stop-color="#e06555" />
+    </linearGradient>
+    <radialGradient id="reunion-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="30%" stop-color="#ffb6c1" stop-opacity="0.8" />
+      <stop offset="70%" stop-color="#992858" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#19042b" stop-opacity="0" />
+    </radialGradient>
+    <filter id="glow-03" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky-03)" />
+  <circle cx="960" cy="540" r="450" fill="url(#reunion-glow)" />
+
+  <!-- Ground -->
+  <rect x="0" y="720" width="1920" height="360" fill="#12041d" />
+
+  <!-- Boy (Left) handing Pink Helmet to Girl (Right) -->
+  <g transform="translate(680, 320)">
+    <!-- Boy with Square Glasses & Green Shirt -->
+    <path d="M 40 180 Q 90 160 140 180 L 150 420 L 30 420 Z" fill="#2e8b57" stroke="#1c5e38" stroke-width="4" />
+    <circle cx="90" cy="100" r="50" fill="#0d0417" />
+    <path d="M 60 100 Q 90 50 120 100 Z" fill="#ffccd5" opacity="0.9" />
+    <!-- Square Glasses -->
+    <rect x="92" y="90" width="24" height="18" rx="3" fill="none" stroke="#ffd166" stroke-width="4" filter="url(#glow-03)" />
+    <!-- Mint Helmet on head -->
+    <path d="M 40 95 C 40 30, 140 30, 140 95 Z" fill="#98fb98" stroke="#3cb371" stroke-width="4" />
+    <!-- Boy's Arm extending pink helmet -->
+    <path d="M 120 200 Q 180 230 220 230" stroke="#2e8b57" stroke-width="20" stroke-linecap="round" fill="none" />
+
+    <!-- Pastel Pink Helmet in Middle -->
+    <circle cx="250" cy="240" r="45" fill="#ffb6c1" stroke="#ff69b4" stroke-width="5" filter="url(#glow-03)" />
+
+    <!-- Girl (Right) with Long Hair & Wispy Side Bangs (râu tôm) -->
+    <!-- Girl's Long Hair -->
+    <path d="M 330 110 Q 280 220 290 420 Q 360 430 400 320 Q 440 220 410 110 Z" fill="#0d0417" />
+    <circle cx="370" cy="110" r="50" fill="#0d0417" />
+    <!-- Side bangs (râu tôm) -->
+    <path d="M 335 120 Q 315 190 310 250" stroke="#0d0417" stroke-width="7" stroke-linecap="round" fill="none" />
+    <path d="M 395 120 Q 415 190 420 250" stroke="#0d0417" stroke-width="7" stroke-linecap="round" fill="none" />
+    <path d="M 340 120 Q 370 70 395 120 Z" fill="#ffccd5" opacity="0.95" />
+    <!-- Girl's Pink Outfit -->
+    <path d="M 320 180 Q 370 160 420 180 L 440 420 L 300 420 Z" fill="#ff758f" stroke="#ff4d6d" stroke-width="4" />
+    <!-- Girl's Arm reaching out to take helmet -->
+    <path d="M 330 200 Q 280 230 270 240" stroke="#ff758f" stroke-width="18" stroke-linecap="round" fill="none" />
+  </g>
+
+  <!-- Webtoon Floating Hearts -->
+  <g fill="#ff4d6d" filter="url(#glow-03)">
+    <path d="M 960 220 C 960 190, 930 190, 930 220 C 930 250, 960 280, 960 280 C 960 280, 990 250, 990 220 C 990 190, 960 190, 960 220 Z" opacity="0.9" />
+    <path d="M 820 160 C 820 140, 800 140, 800 160 C 800 180, 820 200, 820 200 C 820 200, 840 180, 840 160 C 840 140, 820 140, 820 160 Z" fill="#ffd166" opacity="0.85" />
+  </g>
+</svg>

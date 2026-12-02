@@ -1,0 +1,2467 @@
+/* ═══════════════════════════════════════════════════════════════
+   UNIFIED SPACES CSS — Merged from Documents & React Prototype
+   Palette: Pastel Pink + Mint Green Glassmorphism
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Prevent Top-Right Overlap with Floating Toolbar ── */
+#story-section .manga-header {
+  padding-top: 56px !important;
+}
+
+#cinema-skip,
+#skip-btn {
+  top: 66px !important;
+  right: 18px !important;
+  z-index: 10050 !important;
+}
+
+/* ── Unified Tactile Touch Feedback ── */
+.u-tap-chip,
+.u-action-btn,
+.u-mini-pill,
+.u-shortcut-btn,
+.u-treasure-card,
+.u-folded-item,
+.u-autotour-btn,
+.ending-nav-btn,
+.theme-card-btn,
+.music-tag-btn {
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.u-tap-chip:active,
+.u-action-btn:active,
+.u-mini-pill:active,
+.u-shortcut-btn:active,
+.u-treasure-card:active,
+.u-folded-item:active,
+.u-autotour-btn:active,
+.ending-nav-btn:active {
+  transform: scale(0.96);
+}
+
+/* ── One-Tap Chips Grid (Zero-Typing UX) ── */
+.u-tap-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 10px 0 6px;
+}
+
+.u-tap-chip {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 133, 179, 0.4);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  color: #4a2835;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 107, 157, 0.12);
+}
+
+.u-tap-chip:hover,
+.u-tap-chip.selected {
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(255, 107, 157, 0.28);
+}
+
+/* ── Auto-Tour Bar ── */
+.u-autotour-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.u-autotour-btn {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(62, 207, 142, 0.45);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  color: #2c7a67;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.u-autotour-btn.active {
+  background: linear-gradient(135deg, #3ecf8e, #ff6b9d);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(62, 207, 142, 0.35);
+}
+
+@media (max-width: 640px) {
+  .u-tap-chips-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#stardust-trail-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.manga-header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ── Daily Love Note Toast ── */
+.daily-note-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  max-width: 320px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 133, 179, 0.35);
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+  z-index: 12000;
+  color: #4a2835;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.daily-note-toast.hide {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+}
+
+.daily-note-toast .note-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.daily-note-toast .note-dismiss {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #9e6b7c;
+  padding: 0 4px;
+}
+
+/* ── Wallet QR Comic Modal ── */
+.wallet-comic-card {
+  position: relative;
+  width: min(760px, 94vw);
+  background: rgba(255, 245, 250, 0.98);
+  border: 1.5px solid rgba(255, 133, 179, 0.45);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.wallet-comic-card .theater-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wallet-comic-card .theater-badge {
+  color: #4a2835;
+  font-weight: 700;
+}
+
+.wallet-comic-card .modal-close-corner {
+  position: static;
+  flex-shrink: 0;
+}
+
+.wallet-comic-card .theater-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wallet-comic-card .theater-ctrl-btn {
+  width: auto;
+  height: auto;
+  padding: 8px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.wallet-comic-card .movie-time-display {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.wallet-comic-stage {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1a1016;
+  margin: 12px 0;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wallet-comic-stage img#wallet-comic-img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  display: block;
+}
+
+.wallet-qr-custom {
+  padding: 28px 20px 76px;
+  text-align: center;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.wallet-qr-custom.hidden {
+  display: none;
+}
+
+.wallet-qr-badge {
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.wallet-qr-heart-img {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  border-radius: 18px;
+  background: #fff;
+  padding: 10px;
+  box-shadow: 0 0 30px rgba(255, 107, 157, 0.5);
+}
+
+.wallet-comic-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 18px;
+  background: linear-gradient(to top, rgba(20, 10, 16, 0.92), rgba(20, 10, 16, 0.55), transparent);
+  color: #fff;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ── Unified Panels Common ── */
+.unified-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.unified-title {
+  text-align: center;
+  font-family: 'Dancing Script', cursive, sans-serif;
+  font-size: 2rem;
+  color: #2c7a67;
+  margin-bottom: 2px;
+}
+
+.unified-subtitle {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #6b4d5e;
+  margin-bottom: 6px;
+}
+
+.unified-glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 182, 193, 0.45);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(255, 140, 180, 0.1);
+}
+
+.u-card-heading {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #4a2835;
+  margin-bottom: 12px;
+}
+
+.u-card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.u-mini-pill {
+  background: linear-gradient(135deg, #ffe3ef, #e2fbf2);
+  border: 1px solid rgba(255, 133, 179, 0.4);
+  color: #5c3345;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.u-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #3ecf8e, #2bb57c);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.u-action-btn.pink {
+  background: linear-gradient(135deg, #ff6b9d, #ff4785);
+}
+
+.u-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 107, 157, 0.28);
+}
+
+/* ── Heart Tank & Love Journey ── */
+.hearts-tank-glass {
+  position: relative;
+  height: 110px;
+  border-radius: 16px;
+  border: 2px solid rgba(62, 207, 142, 0.45);
+  background: rgba(235, 255, 248, 0.6);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tank-label {
+  position: relative;
+  z-index: 2;
+  font-weight: 700;
+  color: #1c6b53;
+}
+
+.tank-liquid {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: linear-gradient(180deg, rgba(62, 207, 142, 0.28), rgba(255, 107, 157, 0.25));
+  z-index: 1;
+}
+
+.tank-hearts-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.u-tank-heart {
+  position: absolute;
+  bottom: 6px;
+  font-size: 1rem;
+  animation: uFloatUp 4s ease-in infinite;
+}
+
+@keyframes uFloatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(-85px) scale(1.15); opacity: 0; }
+}
+
+.tank-subtext {
+  text-align: center;
+  font-size: 0.84rem;
+  color: #6b4d5e;
+  margin: 8px 0 12px;
+}
+
+.love-journey-bar {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.journey-label, .journey-subtext {
+  font-size: 0.85rem;
+  color: #4a2835;
+  text-align: center;
+}
+
+.journey-progress-container {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 182, 193, 0.35);
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.journey-progress-fill-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3ecf8e, #ff6b9d);
+  transition: width 0.6s ease;
+}
+
+/* ── Profile Pair & Zodiac ── */
+.u-profile-pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+}
+
+.u-profile-item {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  padding: 14px 10px;
+  border: 1px solid rgba(62, 207, 142, 0.3);
+}
+
+.u-profile-item.female {
+  border-color: rgba(255, 107, 157, 0.35);
+}
+
+.u-avatar {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.u-profile-item h4 {
+  font-size: 0.95rem;
+  color: #4a2835;
+  margin-bottom: 4px;
+}
+
+.u-profile-item p {
+  font-size: 0.78rem;
+  color: #6b4d5e;
+}
+
+.u-profile-heart {
+  font-size: 1.4rem;
+}
+
+.u-zodiac-match-box {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(62, 207, 142, 0.12), rgba(255, 107, 157, 0.12));
+  text-align: center;
+}
+
+.u-zodiac-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font-weight: 700;
+  color: #4a2835;
+}
+
+.u-match-score {
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.u-match-desc {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: #5c3345;
+  line-height: 1.5;
+}
+
+/* ── Timeline ── */
+.u-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.u-timeline-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border-left: 4px solid #3ecf8e;
+}
+
+.u-timeline-item.highlight {
+  border-left-color: #ff6b9d;
+  background: rgba(255, 240, 246, 0.9);
+}
+
+.u-timeline-item.hidden {
+  display: none;
+}
+
+.u-tl-date {
+  min-width: 95px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #2c7a67;
+}
+
+.u-timeline-item p {
+  font-size: 0.83rem;
+  color: #6b4d5e;
+  margin-top: 2px;
+}
+
+/* ── Photo Collage & Treasure Grid ── */
+.u-collage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.u-collage-grid.vintage img {
+  filter: sepia(0.45) contrast(1.05) saturate(0.85);
+}
+
+.u-collage-item {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+}
+
+.u-collage-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.u-collage-item:hover img {
+  transform: scale(1.06);
+}
+
+.u-collage-item span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.u-treasure-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.u-treasure-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(62, 207, 142, 0.35);
+  border-radius: 14px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.u-treasure-card:hover {
+  transform: translateY(-2px);
+  border-color: #ff6b9d;
+}
+
+.u-treasure-card span {
+  font-size: 1.5rem;
+}
+
+.u-treasure-card strong {
+  font-size: 0.82rem;
+  color: #4a2835;
+}
+
+.u-treasure-card small {
+  font-size: 0.72rem;
+  color: #84596a;
+}
+
+.u-treasure-detail {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 240, 246, 0.9);
+  border: 1px solid rgba(255, 107, 157, 0.35);
+  font-size: 0.86rem;
+  color: #4a2835;
+  line-height: 1.5;
+}
+
+.u-treasure-detail.hidden {
+  display: none;
+}
+
+/* ── Map ── */
+.u-map-box {
+  height: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(62, 207, 142, 0.35);
+  z-index: 1;
+}
+
+.u-map-distance {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #2c7a67;
+  font-weight: 600;
+}
+
+/* ── Letters & Folded Letters & Lyrics ── */
+.u-letter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.u-letter-tab {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 133, 179, 0.35);
+  background: rgba(255, 255, 255, 0.7);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #5c3345;
+  cursor: pointer;
+}
+
+.u-letter-tab.active {
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  border-color: transparent;
+}
+
+.u-letter-pane.hidden {
+  display: none;
+}
+
+.u-letter-date {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ff4785;
+  margin-bottom: 10px;
+}
+
+.u-letter-body p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #4a2835;
+  margin-bottom: 10px;
+}
+
+.u-letter-sign {
+  text-align: right;
+  font-family: 'Dancing Script', cursive, sans-serif;
+  font-size: 1.3rem;
+  color: #2c7a67;
+}
+
+.u-textarea {
+  width: 100%;
+  min-height: 120px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 133, 179, 0.4);
+  padding: 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.u-ngan-saved {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 240, 246, 0.9);
+  border: 1px dashed #ff6b9d;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: #4a2835;
+}
+
+.u-ngan-saved.hidden {
+  display: none;
+}
+
+.u-folded-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.u-folded-item {
+  border-radius: 14px;
+  padding: 14px;
+  background: linear-gradient(135deg, rgba(255, 240, 246, 0.9), rgba(235, 255, 248, 0.9));
+  border: 1px solid rgba(255, 133, 179, 0.35);
+  cursor: pointer;
+}
+
+.u-folded-front {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: #4a2835;
+}
+
+.u-folded-back {
+  display: none;
+  margin-top: 8px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #5c3345;
+}
+
+.u-folded-item[data-opened="true"] .u-folded-back {
+  display: block;
+}
+
+.u-lyrics-box {
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  font-size: 0.88rem;
+  line-height: 1.9;
+  color: #4a2835;
+}
+
+/* ── Long-Press Virtual Hug Widget ── */
+.u-hug-box {
+  margin: 16px 0 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.u-hug-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 107, 157, 0.55);
+  background: linear-gradient(135deg, rgba(255, 240, 246, 0.95), rgba(235, 255, 248, 0.95));
+  color: #4a2835;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 8px 24px rgba(255, 107, 157, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.u-hug-btn.hugging {
+  transform: scale(1.06);
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 0 32px rgba(255, 107, 157, 0.55);
+}
+
+.u-hug-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 107, 157, 0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.u-hug-btn.hugging .u-hug-ring {
+  animation: uHugPulse 0.83s ease-out infinite;
+}
+
+@keyframes uHugPulse {
+  0% { transform: scale(0.98); opacity: 0.85; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+.u-hug-status {
+  font-size: 0.82rem;
+  color: #6b4d5e;
+}
+
+/* ── 1-Tap Virtual Gift Shower ── */
+.u-gift-shower-box {
+  margin: 14px 0 4px;
+}
+
+.u-mini-section-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #5c3345;
+  margin-bottom: 8px;
+}
+
+.u-gift-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.u-gift-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 133, 179, 0.4);
+  background: rgba(255, 255, 255, 0.9);
+  color: #4a2835;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.2s ease;
+}
+
+.u-gift-pill:active {
+  transform: scale(0.95);
+}
+
+.u-gift-toast {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: #d6336c;
+  font-weight: 600;
+  min-height: 20px;
+}
+
+.u-gift-falling {
+  position: fixed;
+  top: -40px;
+  font-size: 1.7rem;
+  pointer-events: none;
+  z-index: 15000;
+  animation: uGiftDrop 3.2s linear forwards;
+}
+
+@keyframes uGiftDrop {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: 0.15; }
+}
+
+/* ── Sirius Scenic Ride Cruise ── */
+.u-sirius-road {
+  position: relative;
+  height: 92px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 224, 238, 0.8), rgba(224, 252, 242, 0.85));
+  border: 1px solid rgba(255, 133, 179, 0.35);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.u-sirius-sky {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  font-size: 1.8rem;
+  transition: transform 0.4s ease;
+}
+
+.u-sirius-bike {
+  position: absolute;
+  bottom: 18px;
+  left: 12%;
+  font-size: 2rem;
+  transform: scaleX(-1);
+  transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.u-sirius-line {
+  position: absolute;
+  bottom: 12px;
+  left: 5%;
+  right: 5%;
+  height: 4px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(90deg, #ff6b9d 0 18px, transparent 18px 30px);
+  opacity: 0.45;
+}
+
+.u-sirius-story {
+  font-size: 0.86rem;
+  color: #4a2835;
+  line-height: 1.5;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* ── 1-Tap Love Spin Wheel ── */
+.u-wheel-card {
+  text-align: center;
+}
+
+.u-wheel-stage {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  margin: 8px auto 12px;
+}
+
+.u-wheel-pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  z-index: 5;
+}
+
+.u-wheel-disc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  box-shadow: 0 10px 28px rgba(255, 107, 157, 0.28);
+  background: conic-gradient(
+    #ffd6e7 0deg 60deg,
+    #d1fae5 60deg 120deg,
+    #ffe4e6 120deg 180deg,
+    #ccfbf1 180deg 240deg,
+    #fce7f3 240deg 300deg,
+    #dcfce7 300deg 360deg
+  );
+  position: relative;
+  transition: transform 3.8s cubic-bezier(0.15, 0.85, 0.22, 1);
+}
+
+.w-slice {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #4a2835;
+  transform-origin: 0 0;
+  white-space: nowrap;
+}
+
+.w-slice.s1 { transform: rotate(-60deg) translate(32px, -8px); }
+.w-slice.s2 { transform: rotate(0deg) translate(32px, -8px); }
+.w-slice.s3 { transform: rotate(60deg) translate(32px, -8px); }
+.w-slice.s4 { transform: rotate(120deg) translate(32px, -8px); }
+.w-slice.s5 { transform: rotate(180deg) translate(32px, -8px); }
+.w-slice.s6 { transform: rotate(240deg) translate(32px, -8px); }
+
+.u-wheel-result {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 240, 246, 0.92);
+  border: 1.5px solid rgba(255, 107, 157, 0.4);
+  color: #4a2835;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.u-wheel-result.hidden {
+  display: none;
+}
+
+/* ── Enhanced Visual Video Theater ── */
+.enhanced-theater {
+  position: relative;
+  border: 1.5px solid rgba(255, 133, 179, 0.45);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+.theater-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.enhanced-theater .modal-close-corner {
+  position: static;
+}
+
+.theater-tap-zones {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.theater-chapter-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 10px 0 4px;
+  overflow-x: auto;
+}
+
+.t-chap-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8e9f0;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.t-chap-btn img {
+  width: 100%;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.t-chap-btn span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.t-chap-btn.active {
+  border-color: #ff6b9d;
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.35), rgba(62, 207, 142, 0.3));
+  transform: translateY(-2px);
+}
+
+@media (max-width: 680px) {
+  .theater-chapter-strip {
+    grid-template-columns: repeat(6, minmax(84px, 1fr));
+  }
+}
+
+.enhanced-theater .theater-letterbox-bottom {
+  height: auto;
+  padding: 28px 16px 12px;
+  background: linear-gradient(to top, rgba(15, 8, 12, 0.9) 0%, rgba(15, 8, 12, 0.45) 60%, transparent 100%);
+}
+
+/* ── Late-Night Couple Radio ── */
+.u-radio-display {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(35, 22, 34, 0.9), rgba(25, 48, 42, 0.9));
+  color: #ffe6f0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255, 133, 179, 0.35);
+}
+
+/* ── 3D Love Tarot Flip Cards ── */
+.u-tarot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.u-tarot-card {
+  background: none;
+  border: none;
+  padding: 0;
+  height: 145px;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.u-tarot-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.u-tarot-card.flipped .u-tarot-inner {
+  transform: rotateY(180deg);
+}
+
+.u-tarot-front,
+.u-tarot-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.u-tarot-front {
+  background: linear-gradient(135deg, #2d1b2e, #1b3a34);
+  color: #ffd6e7;
+  font-size: 1.7rem;
+  border: 2px solid rgba(255, 182, 193, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.u-tarot-front small {
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.u-tarot-back {
+  background: linear-gradient(135deg, #fff0f6, #e6fff7);
+  color: #4a2835;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+  border: 2px solid #ff6b9d;
+  transform: rotateY(180deg);
+}
+
+@media (max-width: 640px) {
+  .u-tarot-grid {
+    grid-template-columns: 1fr;
+  }
+  .u-tarot-card {
+    height: 115px;
+  }
+}
+
+.u-quick-dob-pill {
+  display: block;
+  margin: 0 auto 12px;
+  padding: 8px 16px;
+}
+
+/* ── Auto-Playing Memory Slideshow ── */
+.u-slideshow-stage {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 240px;
+  background: #1a1016;
+  cursor: pointer;
+}
+
+.u-slideshow-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 4s ease, opacity 0.5s ease;
+}
+
+.u-slideshow-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 14px;
+  background: linear-gradient(to top, rgba(15, 8, 12, 0.88), transparent);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ── IG Green Flags Bingo, Then vs Now & Polaroid Scrapbook ── */
+.u-bingo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.u-bingo-cell {
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(62, 207, 142, 0.35);
+  background: rgba(255, 255, 255, 0.82);
+  color: #4a2835;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.u-bingo-cell.checked {
+  background: linear-gradient(135deg, #3ecf8e, #ff6b9d);
+  color: #fff;
+  border-color: transparent;
+  transform: scale(0.97);
+}
+
+.u-bingo-status {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #2c7a67;
+}
+
+.u-then-now-box {
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 240, 246, 0.9), rgba(235, 255, 248, 0.9));
+  border: 1px solid rgba(255, 133, 179, 0.35);
+  color: #4a2835;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.u-scrapbook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.u-scrap-card {
+  height: 195px;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.u-scrap-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.u-scrap-card.flipped .u-scrap-inner {
+  transform: rotateY(180deg);
+}
+
+.u-scrap-front,
+.u-scrap-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  background: #fff;
+  padding: 8px 8px 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.u-scrap-front img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.u-scrap-front span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4a2835;
+}
+
+.u-scrap-back {
+  background: linear-gradient(135deg, #fff0f6, #e6fff7);
+  border: 2px solid #ff6b9d;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #4a2835;
+  line-height: 1.5;
+  transform: rotateY(180deg);
+}
+
+@media (max-width: 640px) {
+  .u-bingo-grid,
+  .u-scrapbook-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Floating Antigravity AI Guide ── */
+.u-ai-guide-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 12500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(255, 107, 157, 0.38);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.u-ai-guide-fab:hover {
+  transform: translateY(-2px);
+}
+
+.u-ai-guide-panel {
+  position: fixed;
+  bottom: 74px;
+  right: 20px;
+  width: min(370px, calc(100vw - 28px));
+  z-index: 12600;
+  background: rgba(255, 248, 252, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 133, 179, 0.45);
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+}
+
+.u-ai-guide-panel.hidden {
+  display: none;
+}
+
+.u-ai-guide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.u-ai-guide-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4a2835;
+}
+
+.u-ai-guide-title span {
+  font-size: 1.4rem;
+}
+
+.u-ai-guide-title strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.u-ai-guide-title small {
+  display: block;
+  font-size: 0.72rem;
+  color: #7d5668;
+}
+
+.u-ai-guide-hdr-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.u-ai-guide-bubble {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(62, 207, 142, 0.35);
+  color: #4a2835;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  margin-bottom: 10px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.u-ai-chips {
+  gap: 7px;
+  margin: 0;
+}
+
+.u-ai-chips .u-tap-chip {
+  padding: 9px 10px;
+  font-size: 0.78rem;
+}
+
+/* ── Spotify Wrapped 9:16 Love Card (Cycle 4) ── */
+.u-wrapped-wrapper {
+  text-align: center;
+}
+
+.u-wrapped-card {
+  max-width: 360px;
+  margin: 0 auto 12px;
+  padding: 24px 18px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #1d1128 0%, #3a1939 50%, #14362e 100%);
+  color: #fff;
+  box-shadow: 0 18px 45px rgba(29, 17, 40, 0.35);
+  border: 1.5px solid rgba(255, 182, 193, 0.45);
+  transition: transform 0.25s ease;
+}
+
+.u-wrapped-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #ffd6e7;
+  margin-bottom: 10px;
+}
+
+.u-wrapped-title {
+  font-family: 'Dancing Script', cursive, sans-serif;
+  font-size: 1.85rem;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.u-wrapped-stat-big {
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.28), rgba(62, 207, 142, 0.28));
+  margin-bottom: 14px;
+}
+
+.u-wrapped-stat-big span {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.u-wrapped-stat-big small {
+  font-size: 0.78rem;
+  color: #ffe3ef;
+}
+
+.u-wrapped-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.u-w-cell {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.u-w-cell span { font-size: 1.25rem; }
+.u-w-cell strong { font-size: 0.9rem; color: #fff; }
+.u-w-cell small { font-size: 0.72rem; color: #d6efe6; }
+
+.u-wrapped-footer {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: #ffd6e7;
+}
+
+/* ── Universe 1-Tap Mood Filters (Cycle 2) ── */
+.u-universe-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.u-universe-filters .u-mini-pill.active {
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  border-color: transparent;
+}
+
+#universe-grid.u-filter-pastel img { filter: saturate(1.15) brightness(1.06) hue-rotate(-6deg); }
+#universe-grid.u-filter-mint img { filter: saturate(1.05) contrast(1.02) hue-rotate(12deg); }
+#universe-grid.u-filter-retro img { filter: sepia(0.38) contrast(1.08) brightness(0.96); }
+
+/* ── Mobile Responsive Polish (Cycle 3) ── */
+@media (max-width: 680px) {
+  .ending-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ending-nav-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* ── Cycle 5: Love Badges, Tap-to-Bloom & Mobile Toast Separation ── */
+.u-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.u-badge-item {
+  padding: 12px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px dashed rgba(180, 140, 160, 0.45);
+  text-align: center;
+  opacity: 0.6;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all 0.3s ease;
+}
+
+.u-badge-item.unlocked {
+  opacity: 1;
+  background: linear-gradient(135deg, rgba(255, 240, 246, 0.95), rgba(235, 255, 248, 0.95));
+  border: 1.5px solid #ff6b9d;
+  box-shadow: 0 6px 18px rgba(255, 107, 157, 0.2);
+}
+
+.u-badge-item span { font-size: 1.5rem; }
+.u-badge-item strong { font-size: 0.82rem; color: #4a2835; }
+.u-badge-item small { font-size: 0.72rem; color: #7d5668; }
+
+.u-tap-bloom {
+  position: fixed;
+  pointer-events: none;
+  z-index: 16000;
+  font-size: 1.15rem;
+  animation: uBloomUp 0.85s ease-out forwards;
+}
+
+@keyframes uBloomUp {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.95; }
+  100% { transform: translate(-50%, -130%) scale(1.25); opacity: 0; }
+}
+
+@media (max-width: 520px) {
+  .daily-note-toast {
+    bottom: 76px;
+    left: 14px;
+    right: 14px;
+    max-width: none;
+  }
+  .u-ai-guide-fab {
+    bottom: 16px;
+    right: 14px;
+  }
+}
+
+/* ── Cycle 6: Auto Events Countdown & Soft Night Glow ── */
+.u-events-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.u-ev-pill {
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 133, 179, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+}
+
+.u-ev-pill span { font-size: 0.76rem; font-weight: 700; color: #6b4d5e; }
+.u-ev-pill strong { font-size: 0.95rem; color: #d6336c; }
+
+body.u-night-lamp::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 168, 198, 0.08), rgba(18, 8, 22, 0.34));
+  pointer-events: none;
+  z-index: 11000;
+}
+
+#u-night-lamp-btn.active {
+  background: linear-gradient(135deg, #2d1b36, #ff6b9d);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .u-events-countdown-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Cycle 7: Ambient Sound Mixer Pills ── */
+.u-mixer-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.u-mix-btn.active {
+  background: linear-gradient(135deg, #3ecf8e, #ff6b9d);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(62, 207, 142, 0.35);
+}
+
+/* ── Cycle 9: Night Reader Mode (Warm Eye-Care Reading) ── */
+body.u-night-reader #story-section .comic-frame,
+body.u-night-reader #ending-panel-letters .unified-glass-card {
+  background: rgba(34, 24, 28, 0.92) !important;
+  border-color: rgba(255, 196, 150, 0.4) !important;
+  color: #f8e8d8 !important;
+}
+
+body.u-night-reader #story-section .scene-text h2,
+body.u-night-reader #story-section .scene-text p,
+body.u-night-reader #ending-panel-letters .u-card-heading,
+body.u-night-reader #ending-panel-letters .u-letter-body p,
+body.u-night-reader #ending-panel-letters .u-folded-front,
+body.u-night-reader #ending-panel-letters .u-folded-back,
+body.u-night-reader #ending-panel-letters .u-lyrics-box p {
+  color: #f8e8d8 !important;
+}
+
+body.u-night-reader #ending-panel-letters .u-folded-item,
+body.u-night-reader #ending-panel-letters .u-lyrics-box {
+  background: rgba(52, 36, 42, 0.85) !important;
+}
+
+#u-night-reader-btn.active {
+  background: linear-gradient(135deg, #d97706, #ff6b9d) !important;
+  color: #fff !important;
+}
+
+/* ── Cycle 10: 1-Tap Mood Check-in History ── */
+.u-mood-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.u-mood-pick.active {
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  border-color: transparent;
+}
+
+.u-mood-reply {
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #d6336c;
+  min-height: 20px;
+  margin-bottom: 8px;
+}
+
+.u-mood-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.u-mood-log-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 0.8rem;
+  color: #4a2835;
+}
+
+.u-mood-log-item small {
+  color: #7d5668;
+  font-size: 0.74rem;
+}
+
+/* ── Cycle 11: Love Units & Share QR Box ── */
+.u-love-units-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.u-unit-pill {
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(62, 207, 142, 0.35);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.u-unit-pill strong {
+  font-size: 1.15rem;
+  color: #2c7a67;
+}
+
+.u-unit-pill span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #6b4d5e;
+}
+
+.u-share-qr-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 245, 250, 0.85);
+  border: 1px solid rgba(255, 133, 179, 0.4);
+  margin: 10px 0 14px;
+  text-align: left;
+}
+
+.u-share-qr-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: #fff;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.u-share-qr-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.u-share-qr-info strong {
+  font-size: 0.86rem;
+  color: #4a2835;
+}
+
+.u-share-qr-info small {
+  font-size: 0.75rem;
+  color: #6b4d5e;
+}
+
+/* ── Cycle 12: Themed Love Notes Display ── */
+.u-topic-note-display {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 240, 246, 0.92), rgba(235, 255, 248, 0.92));
+  border: 1px solid rgba(255, 133, 179, 0.35);
+  color: #4a2835;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.u-topic-btn.active {
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* ── Cycle 13: 1-Tap Shooting Star Shower ── */
+.u-shooting-star {
+  position: fixed;
+  width: 110px;
+  height: 2.5px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), #ffd6e7, #ffffff);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 16500;
+  transform: rotate(-32deg);
+  filter: drop-shadow(0 0 8px rgba(255, 182, 193, 0.9));
+  animation: uShootAcross 1.15s ease-out forwards;
+}
+
+@keyframes uShootAcross {
+  0% { transform: translate(0, 0) rotate(-32deg); opacity: 1; }
+  100% { transform: translate(-520px, 340px) rotate(-32deg); opacity: 0; }
+}
+
+/* ── Cycle 14: Gold Shimmer for Love Certificate ── */
+.love-cert-box {
+  position: relative;
+  overflow: hidden;
+}
+
+.love-cert-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  animation: uCertShimmer 5.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes uCertShimmer {
+  0%, 60% { left: -120%; }
+  100% { left: 160%; }
+}
+
+/* ── Cycle 15: 4-Season Memory Spotlight ── */
+.u-season-box {
+  margin: 12px 0 16px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 133, 179, 0.35);
+}
+
+.u-season-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.u-season-btn.active {
+  background: linear-gradient(135deg, #3ecf8e, #ff6b9d);
+  color: #fff;
+  border-color: transparent;
+}
+
+.u-season-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.u-season-card img {
+  width: 82px;
+  height: 82px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.u-season-card p {
+  font-size: 0.86rem;
+  color: #4a2835;
+  line-height: 1.5;
+}
+
+/* ── Cycle 16: Interactive Heartbeat Surge ── */
+#u-heartbeat-tap {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+#u-heartbeat-tap.surge .heart-pulse-icon {
+  transform: scale(1.35);
+  transition: transform 0.2s ease;
+}
+
+#u-heartbeat-tap.surge .heartbeat-badge {
+  background: rgba(255, 107, 157, 0.16);
+  border-radius: 999px;
+}
+
+/* ── Cycle 17: Wrapped 9:16 Theme Variants ── */
+.u-wrapped-themes .u-mini-pill.active {
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  border-color: transparent;
+}
+
+.u-wrapped-card.theme-pink {
+  background: linear-gradient(155deg, #ff85b3 0%, #f43f5e 60%, #fb7185 100%);
+}
+
+.u-wrapped-card.theme-mint {
+  background: linear-gradient(155deg, #065f46 0%, #10b981 55%, #0f766e 100%);
+}
+
+.u-wrapped-card.theme-sunset {
+  background: linear-gradient(155deg, #7c2d12 0%, #ea580c 50%, #db2777 100%);
+}
+
+/* ── Cycle 18: Quick BGM Pill ── */
+#u-quick-bgm-btn.playing {
+  background: linear-gradient(135deg, #3ecf8e, #ff6b9d);
+  color: #fff;
+}
+
+/* ── Cycle 19: Visit Badge & Back-to-Top Pill ── */
+.u-visit-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(62, 207, 142, 0.16);
+  color: #1c6b53;
+  font-weight: 700;
+  font-size: 0.78rem;
+  margin-bottom: 8px;
+}
+
+.u-back-top-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 12400;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 133, 179, 0.5);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.u-back-top-btn.hidden {
+  display: none;
+}
+
+.u-back-top-btn:active {
+  transform: scale(0.92);
+}
+
+/* ── Cycle 20: 1-Tap Collage Lightbox ── */
+.u-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 17000;
+  background: rgba(15, 8, 16, 0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.u-lightbox.hidden {
+  display: none;
+}
+
+.u-lightbox-card {
+  position: relative;
+  width: min(520px, 94vw);
+  background: rgba(255, 248, 252, 0.96);
+  border-radius: 22px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.u-lightbox-card img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #1a1016;
+}
+
+.u-lightbox-card p {
+  margin: 10px 0;
+  font-weight: 700;
+  color: #4a2835;
+  font-size: 0.92rem;
+}
+
+.u-lb-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 107, 157, 0.9);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.u-lb-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ── Cycle 21: 1000-Day Milestone Pill & Title Heart Burst ── */
+.u-events-countdown-grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+}
+
+.u-ev-1000 {
+  border-color: rgba(62, 207, 142, 0.55) !important;
+  background: linear-gradient(135deg, rgba(235, 255, 248, 0.9), rgba(255, 240, 246, 0.9)) !important;
+}
+
+#ending-panel-clock h1 {
+  cursor: pointer;
+}
+
+/* ── Cycle 22: 1-Tap Ambient Falling FX ── */
+.u-ambient-drop {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  z-index: 9995;
+  font-size: 1.15rem;
+  opacity: 0.8;
+  animation: uAmbientFall 6.5s linear forwards;
+}
+
+@keyframes uAmbientFall {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.85; }
+  50% { transform: translateY(52vh) translateX(18px) rotate(180deg); opacity: 0.7; }
+  100% { transform: translateY(105vh) translateX(-14px) rotate(360deg); opacity: 0; }
+}
+
+/* ── Cycle 24: Weekend Countdown & Random Sweet Quote ── */
+.u-ev-weekend {
+  grid-column: span 2;
+  background: linear-gradient(135deg, rgba(255, 240, 246, 0.92), rgba(235, 255, 248, 0.92)) !important;
+  border-color: rgba(255, 107, 157, 0.45) !important;
+}
+
+.u-random-sweet-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px dashed #ff6b9d;
+  color: #4a2835;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.u-random-sweet-box.hidden {
+  display: none;
+}
+
+/* ── Cycle 25: 5-Chapter Storybook & Unspoken Notes ── */
+.u-story-chap-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.u-story-chap-pills .u-mini-pill.active {
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  border-color: transparent;
+}
+
+.u-storybook-body {
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 245, 250, 0.94), rgba(238, 255, 249, 0.94));
+  border: 1px solid rgba(255, 133, 179, 0.35);
+}
+
+.u-storybook-body h4 {
+  font-size: 1rem;
+  color: #d6336c;
+  margin-bottom: 8px;
+}
+
+.u-storybook-body p,
+.u-unspoken-item p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #4a2835;
+}
+
+.u-unspoken-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.u-unspoken-item {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border-left: 4px solid #ff6b9d;
+}
+
+.u-unspoken-item strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #2c7a67;
+  margin-bottom: 4px;
+}
+
+/* ── Cycle 26: 20 Everyday Stories Card ── */
+.u-story20-card {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 245, 250, 0.94), rgba(235, 255, 248, 0.94));
+  border: 1px solid rgba(255, 133, 179, 0.35);
+  margin-bottom: 10px;
+}
+
+.u-story20-card strong {
+  display: block;
+  font-size: 0.94rem;
+  color: #d6336c;
+  margin-bottom: 6px;
+}
+
+.u-story20-card p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #4a2835;
+}
+
+.u-story20-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ── Cycle 27: 10 Reasons Cards ── */
+.u-reasons10-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.u-reason-card {
+  padding: 12px 10px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 133, 179, 0.38);
+  background: rgba(255, 255, 255, 0.85);
+  color: #4a2835;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.25s ease;
+}
+
+.u-reason-card.revealed {
+  background: linear-gradient(135deg, rgba(255, 240, 246, 0.96), rgba(235, 255, 248, 0.96));
+  border-color: #ff6b9d;
+}
+
+@media (max-width: 640px) {
+  .u-reasons10-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Cycle 29: Future Trips Story Box ── */
+#u-trip-pills .u-mini-pill.active {
+  background: linear-gradient(135deg, #3ecf8e, #ff6b9d);
+  color: #fff;
+  border-color: transparent;
+}
+
+.u-trip-story-box {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(235, 255, 248, 0.94), rgba(255, 240, 246, 0.94));
+  border: 1px solid rgba(62, 207, 142, 0.4);
+}
+
+.u-trip-story-box strong {
+  display: block;
+  font-size: 0.94rem;
+  color: #2c7a67;
+  margin-bottom: 6px;
+}
+
+.u-trip-story-box p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #4a2835;
+}
+
+/* ── Cycle 30: 7-Day Weekday Messages ── */
+.u-weekday-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+#u-weekday-pills .u-mini-pill.active {
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  border-color: transparent;
+}
+
+.u-weekday-msg {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 133, 179, 0.35);
+  color: #4a2835;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* ── Cycle 31: Lore Dictionary Box ── */
+#u-lore-pills .u-mini-pill.active {
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  border-color: transparent;
+}
+
+.u-lore-meaning {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 240, 246, 0.94), rgba(235, 255, 248, 0.94));
+  border: 1px solid rgba(255, 133, 179, 0.38);
+}
+
+.u-lore-meaning strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #d6336c;
+  margin-bottom: 5px;
+}
+
+.u-lore-meaning p {
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: #4a2835;
+}
+
+/* ── Cycle 33: Behind The Scenes Story ── */
+#u-bts-pills .u-mini-pill.active {
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  border-color: transparent;
+}
+
+.u-bts-story {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 245, 250, 0.94), rgba(235, 255, 248, 0.94));
+  border: 1px solid rgba(255, 133, 179, 0.35);
+}
+
+.u-bts-story strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #2c7a67;
+  margin-bottom: 5px;
+}
+
+.u-bts-story p {
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: #4a2835;
+}
+
+/* ── Cycle 34: 6 Daily Virgo Promises ── */
+.u-virgo-promises {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(255, 133, 179, 0.45);
+}
+
+.u-vp-title {
+  font-size: 0.92rem;
+  color: #2c7a67;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.u-vp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.u-vp-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(62, 207, 142, 0.35);
+  background: rgba(255, 255, 255, 0.85);
+  color: #4a2835;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.2s ease;
+}
+
+.u-vp-card.sealed {
+  background: linear-gradient(135deg, rgba(255, 240, 246, 0.96), rgba(235, 255, 248, 0.96));
+  border-color: #ff6b9d;
+}
+
+@media (max-width: 640px) {
+  .u-vp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Cycle 36: Profile Card Whisper ── */
+#u-profile-dang-card,
+#u-profile-ngan-card {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#u-profile-dang-card:active,
+#u-profile-ngan-card:active {
+  transform: scale(0.96);
+}
+
+.u-profile-whisper {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 245, 250, 0.92);
+  border: 1px dashed #ff6b9d;
+  color: #4a2835;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.u-profile-whisper.hidden {
+  display: none;
+}
+
+/* ── Vương Quốc Khánh Ngân ── */
+.ngan-spotlight {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(255, 236, 244, 0.88), rgba(255, 255, 255, 0.82));
+}
+
+.u-ngan-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 107, 157, 0.16);
+  color: #d6336c;
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+.u-ngan-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.u-shortcut-btn {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 107, 157, 0.35);
+  background: rgba(255, 255, 255, 0.85);
+  color: #5c3345;
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.u-messenger-modern {
+  text-align: center;
+}
+
+.u-messenger-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff6b9d, #3ecf8e);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(255, 107, 157, 0.3);
+}
+
+@media (max-width: 640px) {
+  .u-profile-pair {
+    grid-template-columns: 1fr;
+  }
+  .u-collage-grid, .u-treasure-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .u-folded-grid, .u-ngan-shortcuts {
+    grid-template-columns: 1fr;
+  }
+}

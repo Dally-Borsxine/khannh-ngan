@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <!-- Warm Cozy Bedroom Atmosphere -->
+    <linearGradient id="sky-13" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#260c2d" />
+      <stop offset="35%" stop-color="#4d164d" />
+      <stop offset="70%" stop-color="#8c2a68" />
+      <stop offset="100%" stop-color="#d95d85" />
+    </linearGradient>
+
+    <!-- Fairy Light Glow -->
+    <radialGradient id="fairy-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff5cc" stop-opacity="1" />
+      <stop offset="30%" stop-color="#ffb84d" stop-opacity="0.8" />
+      <stop offset="60%" stop-color="#ff6699" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#260c2d" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="glow-13" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Room Background -->
+  <rect width="1920" height="1080" fill="url(#sky-13)" />
+
+  <!-- Cozy Center Light Glow -->
+  <circle cx="960" cy="540" r="450" fill="url(#fairy-glow)" />
+
+  <!-- Bedroom String Lights Array -->
+  <g fill="#ffe066" filter="url(#glow-13)">
+    <circle cx="250" cy="180" r="9" opacity="0.95" />
+    <circle cx="420" cy="140" r="11" opacity="0.9" />
+    <circle cx="620" cy="190" r="10" opacity="0.85" />
+    <circle cx="850" cy="150" r="12" opacity="0.9" />
+    <circle cx="1080" cy="180" r="10" opacity="0.95" />
+    <circle cx="1300" cy="130" r="13" opacity="0.9" />
+    <circle cx="1520" cy="170" r="9" opacity="0.85" />
+    <circle cx="1720" cy="140" r="11" opacity="0.9" />
+  </g>
+
+  <!-- Pink Gift Box & Basket Filled with Gifts & Photos -->
+  <g transform="translate(960, 560)">
+    <!-- Shadow -->
+    <ellipse cx="0" cy="240" rx="420" ry="45" fill="#17051c" opacity="0.7" filter="url(#glow-13)" />
+
+    <!-- Outer Pink Gift Bag Silhoutte -->
+    <path d="M -340 60 Q 0 90 340 60 L 300 240 Q 0 270 -300 240 Z" fill="#ff758f" stroke="#ffb3c6" stroke-width="4" />
+
+    <!-- Open Pink Box Interior -->
+    <rect x="-240" y="-120" width="480" height="280" rx="20" fill="#fff0f5" stroke="#ff4d6d" stroke-width="6" filter="url(#glow-13)" />
+
+    <!-- Decorative Items Scattered inside Box -->
+    <!-- Mini Dried Flower Bouquet -->
+    <g transform="translate(-140, -40)">
+      <circle cx="0" cy="0" r="35" fill="#f72585" />
+      <circle cx="25" cy="-20" r="30" fill="#7209b7" />
+      <circle cx="-25" cy="-15" r="28" fill="#4895ef" />
+      <circle cx="10" cy="-35" r="25" fill="#ffb703" />
+      <path d="M -10 20 L -30 70 M 0 20 L 0 70 M 10 20 L 30 70" stroke="#70e000" stroke-width="3" />
+    </g>
+
+    <!-- Hair Accessories & Keychains -->
+    <circle cx="140" cy="-40" r="28" fill="#ff99c2" stroke="#fff" stroke-width="3" />
+    <path d="M 140 -68 L 140 -12 C 120 -12 120 -68 140 -68 Z" fill="#ffd166" />
+    <!-- Hair Bow -->
+    <path d="M 120 40 Q 140 20 160 40 Q 140 60 120 40 Z" fill="#ff4d6d" />
+
+    <!-- Polaroids / Photos Scattered -->
+    <g transform="translate(-40, 20) rotate(-12)">
+      <rect x="-45" y="-55" width="90" height="110" fill="#ffffff" rx="4" box-shadow="0 4px 10px rgba(0,0,0,0.3)" />
+      <rect x="-38" y="-48" width="76" height="76" fill="#3a0ca3" />
+      <!-- Boy with glasses and Girl couple silhouette photo -->
+      <circle cx="-12" cy="-10" r="14" fill="#ffccd5" />
+      <circle cx="12" cy="-10" r="14" fill="#ffd166" />
+    </g>
+
+    <g transform="translate(60, 10) rotate(15)">
+      <rect x="-45" y="-55" width="90" height="110" fill="#ffffff" rx="4" />
+      <rect x="-38" y="-48" width="76" height="76" fill="#7209b7" />
+      <circle cx="0" cy="-15" r="18" fill="#ff758f" />
+    </g>
+
+    <!-- Fairy String Lights inside Box -->
+    <g fill="#ffee93" filter="url(#glow-13)">
+      <circle cx="-180" cy="50" r="8" opacity="0.9" />
+      <circle cx="-90" cy="80" r="10" opacity="0.9" />
+      <circle cx="0" cy="90" r="9" opacity="0.95" />
+      <circle cx="90" cy="70" r="11" opacity="0.9" />
+      <circle cx="180" cy="60" r="8" opacity="0.9" />
+    </g>
+
+    <!-- Pink Wallet visible inside box -->
+    <rect x="-70" y="-100" width="140" height="90" rx="14" fill="#ff0054" stroke="#ffe5ec" stroke-width="4" filter="url(#glow-13)" />
+    <circle cx="0" cy="-55" r="10" fill="#ffd166" />
+    <text x="0" y="-51" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#7209b7">💖</text>
+  </g>
+</svg>

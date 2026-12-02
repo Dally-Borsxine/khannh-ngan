@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <!-- Deep Galaxy Night Sky -->
+    <linearGradient id="sky-8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080014" />
+      <stop offset="25%" stop-color="#14062b" />
+      <stop offset="50%" stop-color="#2a0845" />
+      <stop offset="75%" stop-color="#4d1254" />
+      <stop offset="100%" stop-color="#190226" />
+    </linearGradient>
+
+    <!-- Milkyway Glow Gradient -->
+    <radialGradient id="galaxy-8" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff9ebb" stop-opacity="0.45" />
+      <stop offset="35%" stop-color="#9d4edd" stop-opacity="0.3" />
+      <stop offset="70%" stop-color="#3a0ca3" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Moon Glow -->
+    <radialGradient id="moon-glow-8" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="30%" stop-color="#ffe3a8" stop-opacity="0.9" />
+      <stop offset="65%" stop-color="#ff85a1" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#2a0845" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Glow Filter -->
+    <filter id="glow-8" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="intense-glow">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1920" height="1080" fill="url(#sky-8)" />
+  <!-- Galaxy Cloud Overlay -->
+  <rect width="1920" height="1080" fill="url(#galaxy-8)" />
+
+  <!-- Moon with Crescent Ring -->
+  <circle cx="1450" cy="240" r="210" fill="url(#moon-glow-8)" />
+  <circle cx="1450" cy="240" r="65" fill="#fffdf2" filter="url(#intense-glow)" />
+
+  <!-- Shooting Stars Trail -->
+  <g stroke="#ffffff" filter="url(#intense-glow)">
+    <line x1="300" y1="80" x2="600" y2="220" stroke-width="3" opacity="0.95" stroke-linecap="round" />
+    <line x1="800" y1="40" x2="1050" y2="160" stroke-width="2.5" opacity="0.8" stroke-linecap="round" />
+    <line x1="120" y1="260" x2="380" y2="380" stroke-width="2" opacity="0.7" stroke-linecap="round" />
+  </g>
+
+  <!-- Starry Field -->
+  <g fill="#ffffff" filter="url(#intense-glow)">
+    <circle cx="180" cy="120" r="4" opacity="0.9" />
+    <circle cx="380" cy="200" r="5" opacity="0.95" />
+    <circle cx="620" cy="90" r="3.5" opacity="0.8" />
+    <circle cx="880" cy="180" r="4.5" opacity="0.9" />
+    <circle cx="1120" cy="110" r="5" opacity="0.95" />
+    <circle cx="1680" cy="120" r="4" opacity="0.85" />
+    <circle cx="1820" cy="280" r="3.5" opacity="0.75" />
+    <circle cx="320" cy="380" r="3" opacity="0.7" />
+    <circle cx="750" cy="310" r="4" opacity="0.85" />
+    <circle cx="1280" cy="350" r="3.5" opacity="0.8" />
+  </g>
+
+  <!-- Rolling Hills Silhouette -->
+  <path d="M -100 680 C 400 600, 800 720, 1300 640 C 1650 595, 1850 670, 2020 620 L 2020 1080 L -100 1080 Z" fill="#0d021a" />
+  <path d="M -100 740 C 350 690, 850 780, 1400 710 C 1700 670, 1900 730, 2020 700 L 2020 1080 L -100 1080 Z" fill="#05000c" opacity="0.9" />
+
+  <!-- Flowing Sparkles & Hearts Stream Between Couple -->
+  <g filter="url(#glow-8)">
+    <path d="M 960 460 C 960 410, 910 410, 910 460 C 910 510, 960 550, 960 550 C 960 550, 1010 510, 1010 460 C 1010 410, 960 410, 960 460 Z" fill="#ff4d6d" opacity="0.95" transform="translate(0, -50)" />
+    <path d="M 960 460 C 960 430, 925 430, 925 460 C 925 490, 960 520, 960 520 C 960 520, 995 490, 995 460 C 995 430, 960 430, 960 460 Z" fill="#ffb703" opacity="0.9" transform="translate(-80, -90) scale(0.7)" />
+    <path d="M 960 460 C 960 430, 925 430, 925 460 C 925 490, 960 520, 960 520 C 960 520, 995 490, 995 460 C 995 430, 960 430, 960 460 Z" fill="#ff758f" opacity="0.9" transform="translate(80, -80) scale(0.75)" />
+  </g>
+
+  <!-- Couple Kiss & Confession Silhouette -->
+  <g transform="translate(810, 440)">
+    <!-- Boy Head & Body -->
+    <circle cx="95" cy="90" r="32" fill="#06010d" />
+    <!-- Glasses shine -->
+    <rect x="112" y="82" width="13" height="11" rx="3" fill="none" stroke="#ffd166" stroke-width="2" filter="url(#intense-glow)" />
+    <path d="M 55 125 Q 95 120 135 125 L 140 340 L 50 340 Z" fill="#06010d" />
+
+    <!-- Girl Long Hair & Body embraced -->
+    <path d="M 160 50 Q 205 70 195 210 Q 150 210 140 120 Q 130 60 160 50 Z" fill="#06010d" />
+    <circle cx="165" cy="92" r="28" fill="#06010d" />
+    <path d="M 135 125 Q 165 123 195 125 L 215 340 L 115 340 Z" fill="#06010d" />
+
+    <!-- Arms Embracing -->
+    <path d="M 110 145 Q 150 158 168 150" stroke="#06010d" stroke-width="18" stroke-linecap="round" fill="none" />
+    <path d="M 155 150 Q 120 160 102 155" stroke="#06010d" stroke-width="14" stroke-linecap="round" fill="none" />
+  </g>
+</svg>

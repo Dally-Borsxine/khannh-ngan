@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <!-- Webtoon Sunset Dusk Sky -->
+    <linearGradient id="sky-02" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#140628" />
+      <stop offset="40%" stop-color="#3c1042" />
+      <stop offset="75%" stop-color="#8a2754" />
+      <stop offset="100%" stop-color="#e06555" />
+    </linearGradient>
+
+    <filter id="glow-02" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1920" height="1080" fill="url(#sky-02)" />
+
+  <!-- Bus Station Platform & Lights -->
+  <rect x="0" y="700" width="1920" height="380" fill="#11051c" />
+  <rect x="0" y="680" width="1920" height="20" fill="#2d123b" />
+
+  <!-- Bus Station Lantern / Light Pole -->
+  <line x1="300" y1="200" x2="300" y2="700" stroke="#0a0212" stroke-width="14" />
+  <circle cx="300" cy="190" r="35" fill="#ffd166" filter="url(#glow-02)" />
+
+  <!-- Black Yamaha Sirius Motorbike Silhouette Center-Right -->
+  <g transform="translate(1050, 480)">
+    <!-- Wheels -->
+    <circle cx="80" cy="220" r="75" fill="#08020e" stroke="#331442" stroke-width="12" />
+    <circle cx="360" cy="220" r="75" fill="#08020e" stroke="#331442" stroke-width="12" />
+    <!-- Bike Body (Sirius Black Vibe) -->
+    <path d="M 60 200 L 160 120 L 280 140 L 380 200 L 320 220 L 120 220 Z" fill="#08020e" stroke="#521d5e" stroke-width="4" />
+    <path d="M 160 120 L 220 80 L 260 120 Z" fill="#2e8b57" opacity="0.8" /> <!-- Green Accent Line -->
+  </g>
+
+  <!-- 19yo Boy with Square Glasses, Green Shirt, Mint Helmet, Holding Pink Helmet -->
+  <g transform="translate(720, 320)">
+    <!-- Body: Green Shirt (#2e8b57) -->
+    <path d="M 50 160 Q 110 140 170 160 L 190 400 L 30 400 Z" fill="#2e8b57" stroke="#1b5e37" stroke-width="4" />
+
+    <!-- Head & Hair -->
+    <circle cx="110" cy="90" r="55" fill="#0d0417" />
+    <path d="M 75 95 Q 110 40 145 95 Z" fill="#ffccd5" opacity="0.9" />
+
+    <!-- Square Glasses -->
+    <rect x="110" y="80" width="28" height="20" rx="3" fill="none" stroke="#ffd166" stroke-width="4" filter="url(#glow-02)" />
+
+    <!-- Mint Green Helmet on Boy's Head -->
+    <path d="M 50 85 C 50 20, 170 20, 170 85 Z" fill="#98fb98" stroke="#3cb371" stroke-width="5" />
+
+    <!-- Right Arm Holding Pastel Pink Helmet -->
+    <path d="M 160 180 Q 220 220 240 280" stroke="#2e8b57" stroke-width="24" stroke-linecap="round" fill="none" />
+    <!-- Pastel Pink Helmet in Hand -->
+    <circle cx="255" cy="300" r="42" fill="#ffb6c1" stroke="#ff69b4" stroke-width="5" filter="url(#glow-02)" />
+  </g>
+
+  <!-- Webtoon Emotion Sparkles -->
+  <g fill="#ffd166" filter="url(#glow-02)">
+    <circle cx="650" cy="250" r="8" opacity="0.9" />
+    <circle cx="1100" cy="200" r="12" opacity="0.85" />
+    <circle cx="1400" cy="320" r="9" opacity="0.8" />
+  </g>
+</svg>

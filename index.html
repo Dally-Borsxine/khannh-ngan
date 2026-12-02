@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Thế giới nhỏ dành riêng cho Nguyễn Mỹ Khánh Ngân — nơi lưu giữ mọi kỷ niệm, tiếng lòng, giai điệu và yêu thương của Đăng & Ngân.">
+  <meta name="theme-color" content="#FFF0F5">
+  <title>🌸 Thế Giới Của Khánh Ngân | Đăng 💚 Ngân</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script defer src="https://unpkg.com/lucide@latest" onerror="window.lucide={createIcons:function(){}}"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="unified-spaces.css">
+  <!-- 🎵 Audio & Export Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+  
+  <!-- Open Graph / Social Media Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="🌸 Thế Giới Của Khánh Ngân | Đăng 💚 Ngân">
+  <meta property="og:description" content="Thế giới nhỏ dành riêng cho Nguyễn Mỹ Khánh Ngân — nơi lưu giữ mọi kỷ niệm, tiếng lòng và yêu thương của đôi ta.">
+  <meta property="og:image" content="assets/icon.svg">
+  
+  <!-- Prevent caching for development -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <script>
+    // Runtime error diagnostics (dev only — no external logging)
+    window.addEventListener('error', function(e) {
+      showDebugError(e.message, e.filename, e.lineno);
+    });
+    window.addEventListener('unhandledrejection', function(e) {
+      showDebugError(e.reason ? e.reason.message || e.reason : 'Unhandled Promise Rejection');
+    });
+
+    function showDebugError(msg, file, line) {
+      let div = document.getElementById('debug-error-panel');
+      if (!div) {
+        div = document.createElement('div');
+        div.id = 'debug-error-panel';
+        div.style.cssText = 'position:fixed;top:10px;left:10px;right:10px;background:rgba(200,0,50,0.93);color:white;padding:15px;z-index:999999;font-family:monospace;font-size:12px;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,0.5);overflow-y:auto;max-height:80vh;line-height:1.6;';
+        document.body.appendChild(div);
+      }
+      const fileText = file ? '<br>📄 ' + file.split('/').pop() + ' — dòng ' + line : '';
+      div.innerHTML = '<strong>⚠️ Lỗi JavaScript:</strong><br>' + msg + fileText + '<br><br><button onclick="this.parentNode.remove()" style="background:white;color:#c00;border:none;padding:4px 10px;border-radius:4px;cursor:pointer;font-weight:bold;">Đóng</button>';
+    }
+  </script>
+</head>
+
+<body class="no-select">
+
+  <!-- ═══════════════ MODERN AMBIENT GLOW ORBS ═══════════════ -->
+  <div class="ambient-glow-mesh" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- 🎨 FLOATING MULTIMEDIA TOOLBAR (THEMES & SFX SOUNDBOARD) -->
+  <div class="floating-multimedia-toolbar">
+    <button class="tool-pill-btn" id="theme-switcher-btn" title="Đổi màu sắc giao diện">🎨 Phong Cách</button>
+    <button class="tool-pill-btn" id="sfx-soundboard-btn" title="Hiệu ứng âm thanh ngọt ngào">🔔 Hiệu Ứng</button>
+    <button class="tool-pill-btn" id="music-search-pill" title="Kho nhạc tâm trạng 1-chạm">🎵 Kho Nhạc</button>
+    <button class="tool-pill-btn" id="pwa-install-pill" title="Cài đặt ứng dụng lên màn hình">📲 Cài App</button>
+    <button class="tool-pill-btn" id="u-night-lamp-btn" title="Bật/Tắt đèn ngủ dịu mắt">🌙 Đèn Ngủ</button>
+    <button class="tool-pill-btn" id="u-quick-bgm-btn" title="Bật/Tắt nhanh nhạc nền">🎵 Nhạc: Tắt</button>
+    <button class="tool-pill-btn" id="u-falling-fx-btn" title="Đổi hiệu ứng rơi trên màn hình">🌸 Hoa Rơi</button>
+  </div>
+
+  <!-- Theme Selector Modal -->
+  <div class="multimedia-modal" id="theme-modal">
+    <div class="multimedia-modal-card">
+      <button class="modal-close-corner" id="theme-modal-close">✕</button>
+      <h3 style="color: var(--pink-600); margin-bottom: 4px;">🎨 Chọn Phong Cách Giao Diện</h3>
+      <p style="font-size: 0.82rem; color: #6b4d5e;">Chọn màu sắc không gian em yêu thích nhất nhé!</p>
+      <div class="theme-options-grid">
+        <button class="theme-card-btn active" data-set-theme="pastel">
+          <span class="theme-card-icon">🌸</span>
+          <span class="theme-card-name">Hồng Mộng Mơ</span>
+        </button>
+        <button class="theme-card-btn" data-set-theme="midnight">
+          <span class="theme-card-icon">🌌</span>
+          <span class="theme-card-name">Đêm Huyền Bí</span>
+        </button>
+        <button class="theme-card-btn" data-set-theme="cafe">
+          <span class="theme-card-icon">🍓</span>
+          <span class="theme-card-name">Tiệm Trà Dâu</span>
+        </button>
+        <button class="theme-card-btn" data-set-theme="sunset">
+          <span class="theme-card-icon">🌅</span>
+          <span class="theme-card-name">Hoàng Hôn Biển</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SFX Soundboard Modal -->
+  <div class="multimedia-modal" id="sfx-modal">
+    <div class="multimedia-modal-card">
+      <button class="modal-close-corner" id="sfx-modal-close">✕</button>
+      <h3 style="color: var(--pink-600); margin-bottom: 4px;">🔔 Hộp Âm Thanh Tình Yêu</h3>
+      <p style="font-size: 0.82rem; color: #6b4d5e;">Chạm vào từng biểu tượng để nghe âm thanh ngọt ngào!</p>
+      <div class="sfx-grid">
+        <button class="sfx-btn" data-sfx="kiss">
+          <span class="sfx-icon">💋</span>
+          <span class="sfx-name">Nụ Hôn</span>
+        </button>
+        <button class="sfx-btn" data-sfx="heartbeat">
+          <span class="sfx-icon">💓</span>
+          <span class="sfx-name">Tim Đập</span>
+        </button>
+        <button class="sfx-btn" data-sfx="sparkle">
+          <span class="sfx-icon">✨</span>
+          <span class="sfx-name">Lấp Lánh</span>
+        </button>
+        <button class="sfx-btn" data-sfx="bubble">
+          <span class="sfx-icon">🫧</span>
+          <span class="sfx-name">Bong Bóng</span>
+        </button>
+        <button class="sfx-btn" data-sfx="camera">
+          <span class="sfx-icon">📸</span>
+          <span class="sfx-name">Polaroid</span>
+        </button>
+        <button class="sfx-btn" data-sfx="windchime">
+          <span class="sfx-icon">🎐</span>
+          <span class="sfx-name">Chuông Gió</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎵 One-Tap Curated Mood Music Modal -->
+  <div class="multimedia-modal" id="music-modal">
+    <div class="multimedia-modal-card music-modal-card">
+      <button class="modal-close-corner" id="music-modal-close">✕</button>
+      <h3 style="color: var(--pink-600); margin-bottom: 4px;">🎵 Kho Nhạc Tâm Trạng 1-Chạm</h3>
+      <p style="font-size: 0.82rem; color: #6b4d5e; margin-bottom: 12px;">Chạm vào một giai điệu bên dưới để phát nhạc ngay, không cần gõ tìm kiếm ✨</p>
+
+      <div class="music-search-bar" style="display: none;">
+        <input type="text" id="music-search-input" value="Noi Nay Co Anh">
+        <button id="music-search-btn">🔍 Tìm</button>
+      </div>
+
+      <div class="music-preset-tags">
+        <button class="music-tag-btn" data-query="Noi Nay Co Anh">💖 Nơi Này Có Anh</button>
+        <button class="music-tag-btn" data-query="Happy Birthday Acoustic">🎂 Happy Birthday</button>
+        <button class="music-tag-btn" data-query="Anh Nang Cua Anh">🌸 Ánh Nắng Của Anh</button>
+        <button class="music-tag-btn" data-query="Until I Found You">🌊 Until I Found You</button>
+        <button class="music-tag-btn" data-query="Thich Em Hoi Nhieu">🍓 Thích Em Hơi Nhiều</button>
+        <button class="music-tag-btn" data-query="Acoustic Love Songs">🎸 Acoustic Chill</button>
+      </div>
+
+      <div class="music-results-container" id="music-results-container">
+        <div class="music-loading-state" id="music-loading-state" style="display: none;">
+          <span>Đang tìm kiếm giai điệu ngọt ngào... 🎶</span>
+        </div>
+        <div class="music-list" id="music-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA Install Modal (iOS instructions & info) -->
+  <div class="multimedia-modal" id="pwa-modal">
+    <div class="multimedia-modal-card">
+      <button class="modal-close-corner" id="pwa-modal-close">✕</button>
+      <h3 style="color: var(--pink-600); margin-bottom: 4px;">📲 Cài Đặt App Kỷ Niệm</h3>
+      <p style="font-size: 0.85rem; color: #6b4d5e; line-height: 1.5; margin-bottom: 12px;">
+        Thêm trang web vào màn hình chính điện thoại để mở nhanh như app xịn và ngắm nhìn kỷ niệm của hai đứa bất cứ lúc nào (kể cả khi không có mạng)!
+      </p>
+      <div id="pwa-action-box" style="margin-bottom: 12px;">
+        <button class="theme-card-btn" id="pwa-install-action-btn" style="width: 100%; justify-content: center; background: linear-gradient(135deg, var(--pink-400), var(--mint-400)); color: white; font-weight: 700;">
+          ✨ Cài Đặt Lên Màn Hình Ngay
+        </button>
+      </div>
+      <div id="pwa-ios-instructions" class="hidden" style="text-align: left; background: rgba(255,255,255,0.7); padding: 12px; border-radius: 12px; font-size: 0.82rem; color: #4a2835; line-height: 1.5;">
+        <p style="font-weight: 700; margin-bottom: 6px;">🍎 Hướng dẫn cho iPhone (Safari):</p>
+        <p>1. Nhấn nút <strong>Chia sẻ (Share) 📤</strong> ở thanh công cụ dưới đáy Safari.</p>
+        <p>2. Cuộn xuống chọn <strong>"Thêm vào MH chính" (Add to Home Screen) ➕</strong>.</p>
+        <p>3. Nhấn <strong>Thêm (Add)</strong> ở góc trên bên phải là xong! 💖</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📸 POLAROID MEMORY ALBUM LIGHTBOX -->
+  <div class="multimedia-modal" id="polaroid-modal">
+    <div class="polaroid-modal-wrapper">
+      <button class="modal-close-corner" id="polaroid-modal-close">✕</button>
+      <div class="polaroid-frame-box">
+        <div class="polaroid-tape-top">🎀</div>
+        <div class="polaroid-photo-view" id="polaroid-photo-view"></div>
+        <div class="polaroid-caption-box">
+          <h4 id="polaroid-story-title">Tiêu Đề Kỷ Niệm</h4>
+          <p id="polaroid-story-desc">Mô tả kỷ niệm ngọt ngào...</p>
+          <span class="polaroid-date-stamp" id="polaroid-date-stamp">05/10/2024 • Phan Rí Cửa</span>
+        </div>
+      </div>
+      <div class="polaroid-modal-nav">
+        <button class="polaroid-nav-btn" id="polaroid-prev-btn">‹ Trước</button>
+        <span class="polaroid-index-badge" id="polaroid-index-badge">1 / 14</span>
+        <button class="polaroid-nav-btn" id="polaroid-next-btn">Sau ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎬 CINEMATIC STORY MOVIE THEATER MODAL (Enhanced Visual UI) -->
+  <div class="multimedia-modal" id="story-video-modal">
+    <div class="movie-theater-card enhanced-theater">
+      <div class="theater-top-bar">
+        <span class="theater-badge">🎬 Rạp Chiếu Phim Kỷ Niệm • Đăng 💚 Ngân</span>
+        <div class="theater-top-actions">
+          <button type="button" class="u-mini-pill" id="movie-narrate-btn" title="Bật/Tắt giọng đọc thuyết minh">🎙️ Thuyết Minh: Tắt</button>
+          <button class="modal-close-corner" id="story-video-close">✕</button>
+        </div>
+      </div>
+
+      <div class="theater-screen-wrapper" id="theater-screen-wrapper">
+        <canvas id="movie-canvas" width="800" height="450"></canvas>
+        <div class="theater-tap-zones" id="theater-tap-zones" title="Chạm trái để lùi, giữa để phát/dừng, phải để tới"></div>
+        <div class="theater-letterbox-top"></div>
+        <div class="theater-letterbox-bottom">
+          <div class="movie-subtitle" id="movie-subtitle">Đang chuẩn bị thước phim tình yêu...</div>
+        </div>
+        <div class="movie-flash" id="movie-flash"></div>
+      </div>
+
+      <!-- Visual Chapter Thumbnail Strip -->
+      <div class="theater-chapter-strip" id="theater-chapter-strip">
+        <button type="button" class="t-chap-btn active" data-chap="0">
+          <img src="assets/scene-01.png" alt="Cảnh 1" loading="lazy">
+          <span>1. Đón Em 🛵</span>
+        </button>
+        <button type="button" class="t-chap-btn" data-chap="1">
+          <img src="assets/scene-02.png" alt="Cảnh 2" loading="lazy">
+          <span>2. Lẩu Cay 🍲</span>
+        </button>
+        <button type="button" class="t-chap-btn" data-chap="2">
+          <img src="assets/scene-03.png" alt="Cảnh 3" loading="lazy">
+          <span>3. Bó Hoa 🌸</span>
+        </button>
+        <button type="button" class="t-chap-btn" data-chap="3">
+          <img src="assets/scene-04.png" alt="Cảnh 4" loading="lazy">
+          <span>4. Photobooth 📸</span>
+        </button>
+        <button type="button" class="t-chap-btn" data-chap="4">
+          <img src="assets/scene-05.png" alt="Cảnh 5" loading="lazy">
+          <span>5. Bánh Kem 🎂</span>
+        </button>
+        <button type="button" class="t-chap-btn" data-chap="5">
+          <img src="assets/scene-06.png" alt="Cảnh 6" loading="lazy">
+          <span>6. Tỏ Tình 💍</span>
+        </button>
+      </div>
+
+      <div class="theater-controls-bar">
+        <button class="theater-ctrl-btn" id="movie-prev-btn" title="Cảnh trước">⏮</button>
+        <button class="theater-ctrl-btn play" id="movie-play-btn" title="Phát/Tạm dừng">⏸</button>
+        <button class="theater-ctrl-btn" id="movie-next-btn" title="Cảnh sau">⏭</button>
+
+        <div class="movie-timeline-container">
+          <div class="movie-timeline-bar" id="movie-timeline-bar">
+            <div class="movie-timeline-fill" id="movie-timeline-fill"></div>
+          </div>
+          <span class="movie-time-display" id="movie-time-display">Cảnh 1 / 6</span>
+        </div>
+
+        <button class="theater-ctrl-btn" id="movie-download-btn" title="Xuất & Tải Video (WebM)">💾 Tải Video</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📖 WALLET QR COMIC REEL MODAL (From Documents) -->
+  <div class="multimedia-modal" id="wallet-comic-modal">
+    <div class="wallet-comic-card">
+      <div class="theater-top-bar">
+        <span class="theater-badge">📖 Câu Chuyện Chiếc Ví QR & Móc Khóa Nick-Judy 🦊🐰</span>
+        <button class="modal-close-corner" id="wallet-comic-close">✕</button>
+      </div>
+      <div class="wallet-comic-stage">
+        <img id="wallet-comic-img" src="assets/images/comic_1_ride.png" alt="Truyện tranh kỷ niệm">
+        <div id="wallet-comic-qr-card" class="wallet-qr-custom hidden">
+          <div class="wallet-qr-badge">🦊🐰 Móc Khóa Nick & Judy • Ví Canvas</div>
+          <img src="assets/heart-qr.png" alt="Mã QR Trái Tim" class="wallet-qr-heart-img">
+          <p id="wallet-qr-custom-caption">Mở chiếc ví ra là thấy ngay mã QR kèm trái tim đỏ thắm đang chờ Ngân quét thử... 📱💚</p>
+        </div>
+        <div class="wallet-comic-caption" id="wallet-comic-caption">
+          Chiều mát, tớ chở em bé Ngân trên chiếc Sirius đen đỏ quen thuộc, chạy tà tà qua mấy con đường làng Phan Rí Cửa rợp bóng dừa mát rượi... 🛵🌾
+        </div>
+      </div>
+      <div class="theater-controls-bar">
+        <button class="theater-ctrl-btn" id="wallet-comic-prev">‹ Cảnh trước</button>
+        <span class="movie-time-display" id="wallet-comic-counter">Cảnh 1 / 8</span>
+        <button class="theater-ctrl-btn" id="wallet-comic-next">Cảnh sau ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ LOADING SCREEN ═══════════════ -->
+  <div id="loading-screen">
+    <div class="loading-heart"></div>
+    <p class="loading-text">Đang mở thế giới dành riêng cho Khánh Ngân... 🌸✨</p>
+  </div>
+
+  <!-- ✨ Stardust Trail & Daily Love Note Toast (Unified) -->
+  <canvas id="stardust-trail-canvas" aria-hidden="true"></canvas>
+  <div id="daily-love-note" class="daily-note-toast hide">
+    <div class="note-icon">💌</div>
+    <p class="note-text" id="daily-note-text"></p>
+    <button type="button" class="note-dismiss" id="u-daily-note-next" title="Đổi lời nhắn khác">🔄</button>
+    <button type="button" class="note-dismiss" id="u-daily-note-speak" title="Nghe đọc lời nhắn">🔊</button>
+    <button class="note-dismiss" id="daily-note-dismiss" aria-label="Đóng">&times;</button>
+  </div>
+
+  <!-- ═══════════════ PARTICLES CANVAS ═══════════════ -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ═══════════════ CINEMATIC INTRO ═══════════════ -->
+  <div id="cinematic-intro">
+    <canvas id="intro-particles"></canvas>
+    <div class="cinema-overlay"></div>
+    <div class="cinema-content">
+      <div class="cinema-line" data-delay="0">Có một thế giới nhỏ được viết riêng cho em...</div>
+      <div class="cinema-line" data-delay="2000">Dành tặng Nguyễn Mỹ Khánh Ngân — cô gái Nhân Mã đáng yêu nhất ♐✨</div>
+      <div class="cinema-line" data-delay="4000">Từ những chiều chở nhau trên chiếc Sirius đen qua con đường Phan Rí Cửa...</div>
+      <div class="cinema-line" data-delay="6000">Đến từng dòng thư, từng giai điệu và mọi khoảnh khắc đôi mình cất giữ!</div>
+      <div class="cinema-line" data-delay="8000">Tất cả đều nằm trọn ở đây — chỉ dành riêng cho em thôi 🏍️🌸</div>
+      <div class="cinema-line cinema-heart" data-delay="9500">💚💕🌸</div>
+      <div class="cinema-line cinema-title" data-delay="10500">Thế Giới Của Khánh Ngân 🌸💖</div>
+      <div class="cinema-line cinema-subtitle" data-delay="12000">— Từ 05.10.2024 đến mãi mãi về sau: Mọi điều đẹp nhất đều dành cho em —</div>
+    </div>
+
+    <!-- Floating Video Player -->
+    <div class="cinema-video-float" id="cinema-video-float">
+      <div class="cinema-video-glow"></div>
+      <div class="cinema-video-frame">
+        <video id="cinema-video" muted playsinline loop preload="auto"
+               poster="assets/scene-05.png">
+          <source src="assets/video-birthday.webm" type="video/webm">
+          <source src="https://upload.wikimedia.org/wikipedia/commons/6/65/Pink_candle_burning.webm" type="video/webm">
+        </video>
+        <div class="cinema-video-overlay" id="cinema-video-overlay">
+          <button class="cinema-video-btn play-btn" id="cinema-video-play-btn" aria-label="Phát/Tạm dừng">
+            <span class="play-icon">▶</span>
+          </button>
+        </div>
+        <div class="cinema-video-tools">
+          <button class="video-tool-btn sound-btn" id="cinema-video-sound-btn" title="Bật/Tắt âm thanh">🔇</button>
+          <button class="video-tool-btn expand-btn" id="cinema-video-expand-btn" title="Xem màn hình lớn">⛶</button>
+        </div>
+        <div class="cinema-video-caption">
+          <span class="video-caption-icon">🎂</span>
+          <span class="video-caption-text">Ngọn nến ước nguyện sinh nhật đôi ta</span>
+        </div>
+      </div>
+      <div class="cinema-video-sparkles" id="cinema-video-sparkles"></div>
+    </div>
+
+    <!-- Video Modal Dialog for Full View -->
+    <div class="video-modal-overlay hidden" id="video-modal-overlay">
+      <div class="video-modal-container">
+        <button class="video-modal-close" id="video-modal-close" aria-label="Đóng video">✕</button>
+        <div class="video-modal-wrapper">
+          <video id="modal-video" controls playsinline preload="auto" poster="assets/scene-05.png">
+            <source src="assets/video-birthday.webm" type="video/webm">
+            <source src="https://upload.wikimedia.org/wikipedia/commons/6/65/Pink_candle_burning.webm" type="video/webm">
+          </video>
+        </div>
+        <p class="video-modal-caption">🎂 Chúc em tuổi mới luôn rực rỡ và hạnh phúc bên anh! 💖</p>
+      </div>
+    </div>
+
+    <button class="cinema-skip" id="cinema-skip">Bỏ qua ⏭️</button>
+  </div>
+
+  <!-- ═══════════════ SECTION 1: STORY ═══════════════ -->
+  <div id="story-section" class="hidden-initially">
+    <!-- Top Manga Reader Header -->
+    <div class="manga-header">
+      <div class="manga-title-badge">💖 Hành Trình Của Đăng & Khánh Ngân</div>
+      <div class="manga-header-actions">
+        <button type="button" class="story-movie-btn" id="u-night-reader-btn" title="Chế độ đọc êm mắt ban đêm">📖 Đọc Đêm</button>
+        <button class="story-movie-btn" id="wallet-comic-open-btn" title="Xem truyện tranh chiếc ví QR & móc khóa Nick-Judy">📖 Truyện Chiếc Ví</button>
+        <button class="story-movie-btn" id="story-movie-btn" title="Xem video dựng lại câu chuyện">🎬 Xem Video</button>
+      </div>
+      <div class="manga-page-info"><span id="manga-current-page">Trang 1</span> / 6</div>
+    </div>
+
+    <div class="story-container" id="manga-viewport">
+
+      <!-- Scene 1: Cô gái đợi mong & Chàng trai tới đón -->
+      <div class="story-scene active" data-scene="1">
+        <div class="scene-bg" id="scene-bg-1"></div>
+        <div class="scene-overlay"></div>
+        <div class="comic-frame">
+          <span class="scene-tag">📍 Điểm Hẹn Yêu Thương ➔ Anh Đến Đón Em</span>
+          <div class="scene-text">
+            <h2>3 Phút Trễ Hẹn & Chiếc Nón Hồng Đổi Lấy Nụ Cười</h2>
+            <p>Trời Phan Rí chiều hôm ấy lộng gió. Nàng đứng ngóng, hai lọn tóc "rau tôm" bay lất phất, chu môi dỗi hờn: <em>"Anh dám trễ hẹn tận 3 phút 24 giây nhé!"</em>. Chàng trai kính vuông vội vàng dừng con Sirius đen, vừa thở hổn hển vừa móc ngay cây kẹo mút vị dâu giấu sẵn: <em>"Anh phạt mình đền cho em một đời trà sữa, chịu không?"</em>. Nàng bật cười tít mắt, ngoan ngoãn để anh nhẹ nhàng cài quai nón bảo hiểm hồng pastel ngọt ngào.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 2: Đi ăn uống ngọt ngào -->
+      <div class="story-scene" data-scene="2">
+        <div class="scene-bg" id="scene-bg-2"></div>
+        <div class="scene-overlay"></div>
+        <div class="comic-frame">
+          <span class="scene-tag">📍 Quán Ăn Ngon ➔ Trà Sữa & Món Em Thích</span>
+          <div class="scene-text">
+            <h2>Đại Chiến 'Ăn Gì Cũng Được' & Nồi Lẩu Cay Cháy Lưỡi</h2>
+            <p><em>"Em ăn gì cũng được"</em> — câu thần chú kinh điển làm chàng trai toát mồ hôi hột! Hỏi gà rán lắc đầu, bún bò chê ngấy, cuối cùng tấp ngay vào quán lẩu bò & đĩa ốc cay xé lưỡi. Nàng vừa húp sùm sụp vừa sụt sịt chấm khăn giấy vì cay đỏ cả mũi, anh vừa thổi nguội đút từng miếng vừa tranh thủ trêu: <em>"Mặt em bé cay đỏ như quả cà chua rồi kìa!"</em>. Nàng vừa lườm vừa đấm thùi thụi vào vai anh trong tiếng cười rôm rả.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 3: Đi lấy bó hoa tươi -->
+      <div class="story-scene" data-scene="3">
+        <div class="scene-bg" id="scene-bg-3"></div>
+        <div class="scene-overlay"></div>
+        <div class="comic-frame">
+          <span class="scene-tag">📍 Tiệm Hoa Xinh ➔ Bó Hoa Dành Tặng Em</span>
+          <div class="scene-text">
+            <h2>Cú Lừa 'Xe Hụt Xăng' & Bó Hoa Hồng Bất Ngờ</h2>
+            <p>Đang bon bon trên con đường quen, chàng trai bỗng tấp xe vào lề: <em>"Chết rồi em ơi, xe hình như hụt xăng!"</em>. Nàng đang ngơ ngác lo lắng thì anh bỗng vòng tay ra sau cốp, bất ngờ rút ra một bó hoa hồng phấn khổng lồ ngát hương đã cẩn thận đặt trước: <em>"Tặng công chúa nón hồng của anh!"</em>. Nàng sững sờ vài giây rồi ôm chầm lấy bó hoa, giấu khuôn mặt đang đỏ ửng vì xúc động vào lồng ngực anh.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 4: Chụp Photobooth kỷ niệm -->
+      <div class="story-scene" data-scene="4">
+        <div class="scene-bg" id="scene-bg-4"></div>
+        <div class="scene-overlay"></div>
+        <div class="comic-frame">
+          <span class="scene-tag">📍 Photobooth Hàn Quốc ➔ Lưu Giữ Nụ Cười</span>
+          <div class="scene-text">
+            <h2>Quậy Nát Photobooth Hàn Quốc & Thước Phim 4-Cut</h2>
+            <p>Kéo nhau vào tiệm Photobooth, hai đứa thi nhau làm trò "bá đạo": nàng bắt anh đeo kính trái tim lấp lánh khổng lồ, còn nàng đội tai thỏ nhí nhảnh. Đèn flash chớp sáng liên hồi: tấm thì chu môi véo má, tấm thì anh lén hôn trộm làm nàng giật mình mắt tròn xoe, tấm thì hai đứa cùng làm mặt ngố dìm hàng nhau. 4 khung hình in ra, hai đứa cười ngặt nghẽo kẹp ngay vào ốp lưng điện thoại.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 5: Đi lấy bánh kem sinh nhật -->
+      <div class="story-scene" data-scene="5">
+        <div class="scene-bg" id="scene-bg-5"></div>
+        <div class="scene-overlay"></div>
+        <div class="comic-frame">
+          <span class="scene-tag">📍 Tiệm Bánh Ngọt ➔ Chiếc Bánh Kem Sinh Nhật Đôi Ta 🎂</span>
+          <div class="scene-text">
+            <h2>Bí Mật Bánh Kem Dâu & Vệt Kem Trên Chóp Mũi</h2>
+            <p>Anh bí mật dẫn nàng đến góc tiệm quen, nơi chiếc bánh kem dâu tây mừng tuổi 19 đã đợi sẵn cùng 19 ngọn nến lung linh. <em>"Nhắm mắt lại ước đi em bé!"</em>. Vừa mở mắt sau điều ước ngọt ngào, anh đã lẹ tay chấm một vệt kem trắng tinh quẹt ngay chóp mũi nàng: <em>"Chúc em tuổi 19 luôn ngọt ngào như chiếc bánh này, và luôn có anh bên cạnh!"</em>. Nàng vừa cười vừa đuổi theo quẹt lại kem lên má anh.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 6: Ra bờ kè biển tỏ tình & Trao nụ hôn -->
+      <div class="story-scene" data-scene="6">
+        <div class="scene-bg" id="scene-bg-6"></div>
+        <div class="scene-overlay"></div>
+        <div class="comic-frame">
+          <span class="scene-tag">📍 Bờ Kè Biển ➔ Lời Tỏ Tình & Nụ Hôn Nồng Nàn 💖</span>
+          <div class="scene-text">
+            <h2>Đêm Định Mệnh Bờ Kè Biển & Lời Hẹn Ước 1314 Trọn Đời</h2>
+            <p>Đêm buông xuống, con Sirius đen chở hai đứa dừng chân tại bờ kè biển Phan Rí. Tiếng sóng vỗ dạt dào dưới bầu trời đầy sao lấp lánh. Không còn đùa giỡn, anh lấy hết dũng khí của tuổi 17 năm ấy (05/10/2024), nắm chặt bàn tay nhỏ nhắn của em, mở chiếc ví giấu mã QR trái tim định mệnh: <em>"Anh không phải hoàng tử, anh chỉ là chàng trai chạy Sirius đen... nhưng anh hứa sẽ dùng cả thanh xuân và phần đời còn lại để che chở, yêu thương em. Làm người yêu anh nhé?"</em>. Tiếng sóng như lắng lại khi em gật đầu trong nước mắt hạnh phúc, và một nụ hôn nồng nàn đã gắn kết hai trái tim thành một khối vĩnh cửu! 💕</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene Navigation Dots -->
+      <div class="scene-indicator" id="scene-indicator">
+        <!-- Generated by JS -->
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button class="story-nav prev" id="story-prev" aria-label="Cảnh trước">‹</button>
+      <button class="story-nav next" id="story-next" aria-label="Cảnh tiếp">›</button>
+
+      <!-- Scene Progress Bar -->
+      <div class="scene-progress">
+        <div class="scene-progress-fill" id="scene-progress-fill" style="width: 16.66%"></div>
+      </div>
+
+      <!-- Scene Counter -->
+      <div class="scene-counter" id="scene-counter">1 / 6</div>
+
+      <!-- Skip Button -->
+      <button class="skip-btn" id="skip-btn">Bỏ qua →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SECTION 2: LOGIN ═══════════════ -->
+  <div id="login-section">
+
+    <!-- Floating romantic background elements -->
+    <div class="floating-bg" id="floating-bg">
+      <!-- Generated by JS: floating texts + icons -->
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card" id="login-card">
+
+      <!-- Title -->
+      <div class="login-title">
+        <h1>Mở Cánh Cửa Thế Giới Của Ngân 💕</h1>
+        <p>Nhập ngày sinh của hai đứa mình và chìa khóa 1314 nhé... 🌸✨</p>
+      </div>
+
+      <!-- DOB Tabs to switch calendars on mobile and save space -->
+      <div class="dob-tabs">
+        <button class="dob-tab active" id="tab-btn-anh" type="button">👦 Anh</button>
+        <button class="dob-tab" id="tab-btn-em" type="button">👩 Em</button>
+      </div>
+
+      <div class="calendars-wrapper">
+        <!-- Date of Birth - Anh -->
+        <div class="form-group" id="form-group-anh">
+          <label class="form-label">
+            <span class="icon">👦</span>
+            <span>Ngày sinh của Anh</span>
+          </label>
+          <div class="calendar-picker" id="cal-anh">
+            <div class="cal-header">
+              <button class="cal-prev-month" aria-label="Tháng trước">‹</button>
+              <span class="cal-month-year" role="button" tabindex="0"></span>
+              <button class="cal-next-month" aria-label="Tháng sau">›</button>
+            </div>
+            <div class="cal-year-picker" id="year-picker-anh"></div>
+            <div class="cal-days-header">
+              <span class="cal-day-name">CN</span>
+              <span class="cal-day-name">T2</span>
+              <span class="cal-day-name">T3</span>
+              <span class="cal-day-name">T4</span>
+              <span class="cal-day-name">T5</span>
+              <span class="cal-day-name">T6</span>
+              <span class="cal-day-name">T7</span>
+            </div>
+            <div class="cal-grid" id="cal-grid-anh"></div>
+          </div>
+        </div>
+
+        <!-- Date of Birth - Em -->
+        <div class="form-group hidden" id="form-group-em">
+          <label class="form-label">
+            <span class="icon">👩</span>
+            <span>Ngày sinh của Em</span>
+          </label>
+          <div class="calendar-picker" id="cal-em">
+            <div class="cal-header">
+              <button class="cal-prev-month" aria-label="Tháng trước">‹</button>
+              <span class="cal-month-year" role="button" tabindex="0"></span>
+              <button class="cal-next-month" aria-label="Tháng sau">›</button>
+            </div>
+            <div class="cal-year-picker" id="year-picker-em"></div>
+            <div class="cal-days-header">
+              <span class="cal-day-name">CN</span>
+              <span class="cal-day-name">T2</span>
+              <span class="cal-day-name">T3</span>
+              <span class="cal-day-name">T4</span>
+              <span class="cal-day-name">T5</span>
+              <span class="cal-day-name">T6</span>
+              <span class="cal-day-name">T7</span>
+            </div>
+            <div class="cal-grid" id="cal-grid-em"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-Tap Quick-Select DOB Helper -->
+      <button type="button" class="u-mini-pill u-quick-dob-pill" id="u-quick-dob-btn">✨ Chạm 1 Cái Tự Chọn Ngày Sinh Đôi Ta (06/09 &amp; 23/11)</button>
+
+      <!-- Next button for Step 1 (DOB) -->
+      <button class="submit-btn" id="login-next-btn">
+        Tiếp Theo ➡️
+      </button>
+
+      <!-- Divider (hidden by default in step-by-step flow) -->
+      <div class="love-divider hidden">
+        <span class="line"></span>
+        <span class="heart">🔑</span>
+        <span class="line"></span>
+      </div>
+
+      <!-- PIN Section (hidden initially) -->
+      <div class="pin-section hidden" id="login-pin-section">
+        <p class="pin-hint">
+          Hãy nhập <em>chìa khóa tình yêu 1314</em><br>
+          để mở món quà sinh nhật bất ngờ của anh nha... 🗝️🎂
+        </p>
+
+        <!-- PIN Display -->
+        <div class="pin-display" id="pin-display">
+          <div class="pin-dot active" data-index="0"></div>
+          <div class="pin-dot" data-index="1"></div>
+          <div class="pin-dot" data-index="2"></div>
+          <div class="pin-dot" data-index="3"></div>
+        </div>
+
+        <!-- PIN Pad -->
+        <div class="pin-pad" id="pin-pad">
+          <button class="pin-key" data-key="1">1</button>
+          <button class="pin-key" data-key="2">2</button>
+          <button class="pin-key" data-key="3">3</button>
+          <button class="pin-key" data-key="4">4</button>
+          <button class="pin-key" data-key="5">5</button>
+          <button class="pin-key" data-key="6">6</button>
+          <button class="pin-key" data-key="7">7</button>
+          <button class="pin-key" data-key="8">8</button>
+          <button class="pin-key" data-key="9">9</button>
+          <button class="pin-key delete" data-key="delete">⌫</button>
+          <button class="pin-key" data-key="0">0</button>
+          <button class="pin-key submit" data-key="submit">💖</button>
+        </div>
+
+        <!-- Error Message -->
+        <p class="error-msg" id="error-msg">Chìa khóa chưa đúng, thử lại nhé em 💔</p>
+
+        <!-- Back button to return to DOB selection -->
+        <button class="back-btn" id="login-back-btn" type="button" style="margin-top: 15px; background: none; border: none; color: var(--pink-300); text-decoration: underline; cursor: pointer; font-size: 0.9rem;">
+          ⬅️ Quay lại chọn ngày sinh
+        </button>
+      </div>
+
+      <!-- Submit Button -->
+      <button class="submit-btn hidden" id="submit-btn">
+        💕 Mở Trái Tim 💕
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ SUCCESS OVERLAY ═══════════════ -->
+  <div id="success-overlay">
+    <div class="success-content">
+      <div class="success-heart">💖</div>
+      <p class="success-text">Chào mừng em đến với trái tim anh...</p>
+    </div>
+    <canvas id="confetti-canvas"></canvas>
+  </div>
+
+  <!-- ═══════════════ SECTION 3: CONFESSION PORTAL ═══════════════ -->
+  <div id="confession-section" class="hidden">
+    <!-- Background Particles for Section 3 -->
+    <canvas id="confession-particles"></canvas>
+
+    <!-- Website Progression Indicator -->
+    <div class="website-progress-bar" id="portal-progress-bar">
+      <div class="progress-step active" data-step="envelope" title="Mở phong bì">✉️</div>
+      <div class="progress-connector"></div>
+      <div class="progress-step" data-step="letter" title="Đọc thư">📜</div>
+      <div class="progress-connector"></div>
+      <div class="progress-step" data-step="hub" title="Khám phá Vườn Yêu">🌸</div>
+      <div class="progress-connector"></div>
+      <div class="progress-step" data-step="ending" title="Bên nhau">💖</div>
+    </div>
+    <!-- Spotify-style Glass Player with Progress & Controls -->
+    <div class="spotify-player" id="spotify-player">
+      <div class="music-disc-spin" id="music-btn">🎵</div>
+      <div class="player-info-container">
+        <div class="player-info">
+          <span class="track-title">Love Sweet Love ♫</span>
+          <span class="track-artist">Bản nhạc dành riêng cho em 💕</span>
+        </div>
+        <div class="player-progress-container">
+          <span class="player-time" id="player-time-current">0:00</span>
+          <div class="player-progress-bar" id="player-progress-bar">
+            <div class="player-progress-fill" id="player-progress-fill"></div>
+          </div>
+          <span class="player-time" id="player-time-total">0:00</span>
+        </div>
+      </div>
+      <div class="visualizer" id="visualizer">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+        <span class="bar bar-4"></span>
+        <span class="bar bar-5"></span>
+        <span class="bar bar-6"></span>
+      </div>
+      <div class="player-controls">
+        <button class="player-nav-btn" id="player-prev-track" title="Bài trước">⏮</button>
+        <button class="player-play-btn" id="player-play-btn" aria-label="Phát/Tạm dừng">❚❚</button>
+        <button class="player-nav-btn" id="player-next-track" title="Bài sau">⏭</button>
+        <button class="player-nav-btn" id="player-shuffle-btn" title="Ngẫu nhiên">🔀</button>
+        <button class="sound-toggle-btn" id="sound-toggle-btn" title="Bật/Tắt âm hiệu ứng">🔊</button>
+      </div>
+      <div class="player-volume-row">
+        <span class="vol-icon">🔈</span>
+        <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="70">
+        <span class="vol-icon">🔊</span>
+      </div>
+    </div>
+    
+    <!-- Synced Lyrics Overlay -->
+    <div class="lyrics-overlay" id="lyrics-overlay">
+      <span class="lyrics-text" id="lyrics-text">Đang khởi tạo giai điệu... 💞</span>
+    </div>
+    <audio id="bg-music" loop src="assets/music/music.mp3"></audio>
+
+    <!-- 3D Envelope Wrapper -->
+    <div class="envelope-wrapper" id="envelope-wrapper">
+      <div class="envelope" id="envelope">
+        <div class="envelope-top" id="envelope-top"></div>
+        <div class="envelope-paper"></div>
+        <div class="letter" id="letter">
+          <div class="letter-content">
+            <div class="letter-text" id="letter-text"></div>
+            <div class="confession-buttons hidden" id="confession-buttons">
+              <p class="question">Em đồng ý cùng anh quay lại, tiếp tục yêu thương nhau nhé? 🥺</p>
+              <div class="btn-group">
+                <button class="btn-yes" id="btn-yes">Đồng ý 💕</button>
+                <button class="btn-no" id="btn-no">Không nha 😢</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="envelope-hint" id="envelope-hint">Chạm vào phong bì thư để mở tâm thư của anh nhé... ✉️</p>
+    </div>
+
+    <!-- Happy Ending Screen (Paginated into 4 clean tabs) -->
+    <div class="happy-ending-card hidden" id="happy-ending-card">
+      <!-- Auto-Tour & Navigation Tabs -->
+      <div class="u-autotour-bar">
+        <button class="u-autotour-btn" id="u-autotour-btn">✨ Tự Động Tham Quan (Auto-Tour)</button>
+      </div>
+      <div class="ending-nav">
+        <button class="ending-nav-btn active" data-ending-tab="clock">🕰️ Đồng Hồ</button>
+        <button class="ending-nav-btn" data-ending-tab="ourstory">💚 Chúng Mình</button>
+        <button class="ending-nav-btn" data-ending-tab="letters">💌 Tiếng Lòng</button>
+        <button class="ending-nav-btn" data-ending-tab="ngan">🌸 Dành Cho Ngân</button>
+        <button class="ending-nav-btn" data-ending-tab="memories">📖 Kỷ Niệm</button>
+        <button class="ending-nav-btn" data-ending-tab="universe">🌌 Vũ Trụ Ảnh</button>
+        <button class="ending-nav-btn" data-ending-tab="hub">🏡 Vườn Yêu</button>
+        <button class="ending-nav-btn" data-ending-tab="arcade">🎮 Mini Game</button>
+        <button class="ending-nav-btn" data-ending-tab="wish">🌠 Điều Ước</button>
+      </div>
+
+      <div class="ending-panels">
+        <!-- Panel 1: Anniversary Clock & Celebration Message -->
+        <div class="ending-panel active" id="ending-panel-clock">
+          <div class="hearts-burst">🌸 💖 ✨ 🛵 💐 💖 ✨ 🌸</div>
+          <h1>Thế Giới Của Khánh Ngân & Đôi Ta 🌸👩‍❤️‍👨</h1>
+          <p class="sweet-msg">Nơi gói trọn mọi kỷ niệm, tiếng lòng và yêu thương dành riêng cho cô gái Nhân Mã đáng yêu nhất trần đời — từ những buổi chiều trên chiếc Sirius đen đến chặng đường bên nhau từ ngày 05/10/2024.</p>
+
+          <!-- 🎂 Interactive Birthday Cake with Candle Blow -->
+          <div class="birthday-cake-box tilt-card" id="birthday-cake-box">
+            <span class="milestone-badge">Thổi Nến Ước Nguyện 🎂🕯️</span>
+            <div class="cake-container">
+              <div class="cake-plate"></div>
+              <div class="cake-layer bottom-layer"></div>
+              <div class="cake-layer top-layer">
+                <div class="cake-strawberry s-1">🍓</div>
+                <div class="cake-strawberry s-2">🍓</div>
+                <div class="cake-strawberry s-3">🍓</div>
+              </div>
+              <div class="candle" id="birthday-candle">
+                <div class="candle-wick"></div>
+                <div class="candle-flame" id="candle-flame" title="Chạm để thổi tắt nến"></div>
+                <div class="candle-smoke" id="candle-smoke">💨</div>
+              </div>
+            </div>
+            <p class="candle-wish-text" id="candle-wish-text">Em hãy ước một điều ước trong lòng rồi thổi tắt nến nhé! ✨</p>
+            <div class="candle-actions">
+              <button class="blow-btn" id="blow-touch-btn">💨 Chạm Thổi Nến</button>
+              <button class="blow-btn mic-btn" id="blow-mic-btn">🎙️ Thổi Bằng Micro Thật</button>
+            </div>
+          </div>
+
+          <div class="love-clock-container">
+            <p class="clock-title">Thời gian tụi mình chính thức bên nhau 🕰️</p>
+            <div class="love-clock">
+              <div class="clock-item"><span id="clock-days">0</span><span class="label">Ngày</span></div>
+              <div class="clock-item"><span id="clock-hours">0</span><span class="label">Giờ</span></div>
+              <div class="clock-item"><span id="clock-minutes">0</span><span class="label">Phút</span></div>
+              <div class="clock-item"><span id="clock-seconds">0</span><span class="label">Giây</span></div>
+            </div>
+
+            <!-- Heartbeat ECG Pulse Line (72 BPM Interactive) -->
+            <div class="heartbeat-pulse-container" id="u-heartbeat-tap" title="Chạm vào nhịp tim của anh">
+              <div class="heartbeat-badge">
+                <span class="heart-pulse-icon">💓</span>
+                <span class="heart-bpm-text" id="u-bpm-text">Nhịp tim của Anh: <strong>72 BPM</strong> (Chỉ đập vì Em • Chạm thử nha)</span>
+              </div>
+              <div class="ecg-line-wrapper">
+                <svg class="ecg-svg" viewBox="0 0 500 36" preserveAspectRatio="none">
+                  <path class="ecg-path" d="M 0 18 L 110 18 L 120 18 L 130 8 L 140 30 L 150 4 L 160 28 L 170 18 L 290 18 L 300 8 L 310 30 L 320 4 L 330 28 L 340 18 L 500 18" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cycle 11: Tuần / Tháng / Năm Yêu & Thẻ QR Chia Sẻ Nhanh -->
+          <div class="u-love-units-row" id="u-love-units-row">
+            <div class="u-unit-pill"><strong id="u-unit-weeks">0</strong><span>Tuần</span></div>
+            <div class="u-unit-pill"><strong id="u-unit-months">0</strong><span>Tháng</span></div>
+            <div class="u-unit-pill"><strong id="u-unit-years">0</strong><span>Năm</span></div>
+          </div>
+
+          <div class="u-share-qr-box">
+            <img src="assets/heart-qr.png" alt="Mã QR Trái Tim" class="u-share-qr-img" loading="lazy">
+            <div class="u-share-qr-info">
+              <strong>💝 Mã QR Thế Giới Của Khánh Ngân</strong>
+              <small>Chạm nút bên dưới để sao chép liên kết mở nhanh trên điện thoại</small>
+              <button type="button" class="u-mini-pill" id="u-copy-link-btn">📋 Sao Chép Link Trang Web</button>
+            </div>
+          </div>
+
+          <!-- Feature: Next Milestone Countdown (Đếm Ngược Cột Mốc) -->
+          <div class="next-milestone-box">
+            <span class="milestone-badge">Cột Mốc Sắp Tới 🎉</span>
+            <p class="milestone-title">Đếm Ngược Những Ngày Đặc Biệt Của Đôi Ta:</p>
+            <div class="u-events-countdown-grid" id="u-events-countdown-grid">
+              <div class="u-ev-pill"><span>💖 05/10</span><strong id="u-cd-anniv">-- ngày</strong></div>
+              <div class="u-ev-pill"><span>🎂 23/11 (Ngân)</span><strong id="u-cd-ngan">-- ngày</strong></div>
+              <div class="u-ev-pill"><span>🎂 06/09 (Đăng)</span><strong id="u-cd-dang">-- ngày</strong></div>
+              <div class="u-ev-pill u-ev-1000"><span>🏆 Mốc 1000 Ngày</span><strong id="u-cd-1000">-- ngày</strong></div>
+              <div class="u-ev-pill u-ev-weekend"><span>🛵 Cuối Tuần Gặp Nhau</span><strong id="u-cd-weekend">--</strong></div>
+            </div>
+          </div>
+
+          <!-- Feature: Love Certificate (Giấy Chứng Nhận Đôi Lứa & Sinh Nhật) -->
+          <div class="love-cert-box tilt-card">
+            <div class="cert-border">
+              <div class="cert-seal">🎂💍</div>
+              <h3>GIẤY CHỨNG NHẬN TÌNH YÊU & MỪNG SINH NHẬT</h3>
+              <p class="cert-desc">Xác nhận chàng trai <strong>Sirius</strong> (06/09/2007) và cô gái <strong>Em Bé Nón Hồng</strong> (23/11/2007) cùng nhau đón sinh nhật tuổi 19 viên mãn, nguyện cùng nhau thổi nến và đồng hành trọn đời từ ngày <strong>05/10/2024</strong> đến mãi mãi sau này.</p>
+              <div class="cert-sign">
+                <span>Chữ ký: Chàng Trai Kính Vuông ✍️</span>
+                <span>Chữ ký: Cô Gái Đáng Yêu ✍️</span>
+              </div>
+            </div>
+            <button class="download-cert-btn" id="download-cert-btn">💍 Tải Giấy Chứng Nhận (PNG)</button>
+          </div>
+
+
+          <!-- Messenger Call to Action Link -->
+          <div class="messenger-cta-container">
+            <a href="https://m.me/0510.dally" target="_blank" class="messenger-cta-btn" id="messenger-cta-btn">
+              <span class="messenger-icon">💬</span>
+              <span class="messenger-text">Gửi tin nhắn phản hồi cho Anh nhé 👩‍❤️‍👨</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Panel 1.2: Chúng Mình (Merged from Documents + React Prototype) -->
+        <div class="ending-panel" id="ending-panel-ourstory">
+          <div class="unified-section-block">
+            <h2 class="unified-title">💚 Câu Chuyện Của Chúng Mình 💖</h2>
+            <p class="unified-subtitle">Có hai đứa, sinh cùng năm 2007, lớn lên hai nơi — rồi tìm thấy nhau.</p>
+
+            <!-- Bể Trái Tim & Love Journey -->
+            <div class="unified-glass-card">
+              <div class="hearts-tank-glass" id="u-hearts-tank">
+                <div class="tank-label">Bể Trái Tim Yêu Thương</div>
+                <div class="tank-hearts-container" id="u-tank-hearts"></div>
+                <div class="tank-liquid"></div>
+              </div>
+              <p class="tank-subtext">Cứ mỗi khoảnh khắc trôi qua, tình cảm dành cho Khánh Ngân lại đầy thêm một chút.</p>
+              <div class="love-journey-bar">
+                <div class="journey-label">Chặng đường từ 05/10/2024: <strong id="u-days-together">0</strong> ngày bên nhau</div>
+                <div class="journey-progress-container">
+                  <div id="u-journey-fill" class="journey-progress-fill-bar" style="width: 75%;"></div>
+                </div>
+                <div class="journey-subtext">Mốc tiếp theo: <span id="u-next-milestone">Đang tính...</span></div>
+              </div>
+            </div>
+
+            <!-- Đôi Ta Profiles & Symmetric Calendars -->
+            <div class="unified-glass-card">
+              <h3 class="u-card-heading">👫 Hồ Sơ Đôi Ta & Ngày Sinh Nhật</h3>
+              <div class="u-profile-pair">
+                <div class="u-profile-item male" id="u-profile-dang-card" title="Chạm để nghe Đăng nhắn nhủ">
+                  <div class="u-avatar">♍</div>
+                  <h4>Nguyễn Ngọc Khánh Đăng</h4>
+                  <p>Sirius Đen • 06/09/2007 • Xử Nữ</p>
+                </div>
+                <div class="u-profile-heart" id="u-easter-egg-heart" title="Chạm thử nhiều lần xem sao 😉">💚💖</div>
+                <div class="u-profile-item female" id="u-profile-ngan-card" title="Chạm để nghe lời nhắn gửi Ngân">
+                  <div class="u-avatar">♐</div>
+                  <h4>Nguyễn Mỹ Khánh Ngân</h4>
+                  <p>Em Bé Nón Hồng • 23/11/2007 • Nhân Mã</p>
+                </div>
+              </div>
+              <p class="u-profile-whisper hidden" id="u-profile-whisper"></p>
+              <div class="u-zodiac-match-box">
+                <div class="u-zodiac-row">
+                  <span>♍ Xử Nữ</span>
+                  <span class="u-match-score" id="u-match-score">99%</span>
+                  <span>♐ Nhân Mã</span>
+                </div>
+                <p class="u-match-desc">Nam Xử Nữ chu đáo, tỉ mỉ, luôn âm thầm che chở kết hợp cùng Nữ Nhân Mã ấm áp, đáng yêu và đầy thấu hiểu — tạo nên mối liên kết bền chặt không thể tách rời.</p>
+              </div>
+            </div>
+
+            <!-- 📖 Cycle 25: Cuốn Nhật Ký 5 Chương Của Đăng & Ngân -->
+            <div class="unified-glass-card u-storybook-card">
+              <div class="u-card-header-row">
+                <h3 class="u-card-heading">📖 Cuốn Nhật Ký Của Đăng &amp; Ngân (5 Chương Ký Ức)</h3>
+                <button type="button" class="u-mini-pill" id="u-storybook-speak-btn">🔊 Nghe Chương Này</button>
+              </div>
+              <div class="u-story-chap-pills" id="u-story-chap-pills">
+                <button type="button" class="u-mini-pill active" data-sch="0">1. Tin Nhắn Đầu</button>
+                <button type="button" class="u-mini-pill" data-sch="1">2. Chiều Phan Rí</button>
+                <button type="button" class="u-mini-pill" data-sch="2">3. Đêm 05/10</button>
+                <button type="button" class="u-mini-pill" data-sch="3">4. Ngày Hàn Gắn</button>
+                <button type="button" class="u-mini-pill" data-sch="4">5. Mãi Về Sau</button>
+              </div>
+              <div class="u-storybook-body" id="u-storybook-body">
+                <h4>Chương 1: Những Tin Nhắn Đầu Tiên (Tháng 03/2024)</h4>
+                <p>Lúc mới quen, cả hai đứa còn rụt rè lắm — nhắn một câu thôi cũng phải đọc đi đọc lại cả chục lần rồi mới dám bấm gửi. Vậy mà chẳng hiểu sao câu chuyện cứ dài ra mãi từ tối đến tận khuya, để rồi từ lúc nào không hay, việc chờ tin nhắn của Ngân đã trở thành thói quen ngọt ngào nhất mỗi ngày của anh.</p>
+              </div>
+            </div>
+
+            <!-- Dòng Thời Gian Kỷ Niệm -->
+            <div class="unified-glass-card">
+              <h3 class="u-card-heading">📅 Những Dấu Mốc Không Bao Giờ Quên</h3>
+              <div class="u-timeline-list" id="u-timeline-list">
+                <div class="u-timeline-item highlight">
+                  <span class="u-tl-date">05/10/2024</span>
+                  <div>
+                    <strong>Cột Mốc Định Mệnh — "Yêu anh" 💚</strong>
+                    <p>Ngày hai đứa chính thức bên nhau tại bờ kè biển Phan Rí Cửa.</p>
+                  </div>
+                </div>
+                <div class="u-timeline-item">
+                  <span class="u-tl-date">06/09 &amp; 23/11/2007</span>
+                  <div>
+                    <strong>Hai Thiên Thần Chào Đời ♍♐</strong>
+                    <p>Cùng sinh năm 2007, cách nhau 78 ngày — định mệnh sắp đặt để 17 năm sau gặp nhau.</p>
+                  </div>
+                </div>
+                <div class="u-timeline-item u-tl-extra hidden">
+                  <span class="u-tl-date">Tháng 03/2024</span>
+                  <div>
+                    <strong>Lần Đầu Trò Chuyện Online 💬</strong>
+                    <p>Những tin nhắn e dè ban đầu dần trở thành thói quen mỗi đêm không muốn ngừng.</p>
+                  </div>
+                </div>
+                <div class="u-timeline-item u-tl-extra hidden">
+                  <span class="u-tl-date">Tháng 07/2024</span>
+                  <div>
+                    <strong>Lần Đầu Gặp Mặt Trực Tiếp 🛵</strong>
+                    <p>Ngân ngồi sau chiếc Sirius đen đi dọc con đường làng rợp bóng dừa.</p>
+                  </div>
+                </div>
+                <div class="u-timeline-item u-tl-extra hidden">
+                  <span class="u-tl-date">24/12/2024</span>
+                  <div>
+                    <strong>Giáng Sinh Đầu Tiên Bên Nhau 🎄</strong>
+                    <p>Trời se lạnh nhưng lòng ấm áp lạ kỳ vì có nhau.</p>
+                  </div>
+                </div>
+                <div class="u-timeline-item u-tl-extra hidden">
+                  <span class="u-tl-date">27/06/2026</span>
+                  <div>
+                    <strong>Hàn Gắn &amp; Toàn Bộ Tiếng Lòng 💌</strong>
+                    <p>Đêm Đăng viết bức thư chân thành nhất để giữ lấy Khánh Ngân.</p>
+                  </div>
+                </div>
+                <div class="u-timeline-item u-tl-extra hidden">
+                  <span class="u-tl-date">23/11/2026</span>
+                  <div>
+                    <strong>Sinh Nhật Tuổi 19 &amp; Lời Đồng Ý 🎂</strong>
+                    <p>Ngân thổi nến, mở thư và bấm "Đồng ý" tiếp tục đồng hành cùng nhau.</p>
+                  </div>
+                </div>
+              </div>
+              <button class="u-action-btn" id="u-timeline-toggle">✨ Xem thêm các dấu mốc</button>
+            </div>
+
+            <!-- Collage 6 Khoảnh Khắc (pic1 - pic6) -->
+            <div class="unified-glass-card">
+              <div class="u-card-header-row">
+                <h3 class="u-card-heading">📸 Khoảnh Khắc Chỉ Mình Ta Hiểu</h3>
+                <button class="u-mini-pill" id="u-collage-filter-btn">🎞️ Màu Cổ Điển: Tắt</button>
+              </div>
+              <div class="u-collage-grid" id="u-collage-grid">
+                <div class="u-collage-item" data-caption="Tỏ Tình — 05/10/2024"><img src="assets/images/pic1.png" alt="Tỏ Tình" loading="lazy"><span>Tỏ Tình</span></div>
+                <div class="u-collage-item" data-caption="Chở Đi Dạo trên chiếc Sirius"><img src="assets/images/pic2.png" alt="Chở Đi Dạo" loading="lazy"><span>Chở Đi Dạo</span></div>
+                <div class="u-collage-item" data-caption="Ra Mắt Bố Mẹ"><img src="assets/images/pic3.png" alt="Ra Mắt Bố Mẹ" loading="lazy"><span>Ra Mắt Bố Mẹ</span></div>
+                <div class="u-collage-item" data-caption="Đi Xem Phim Cùng Nhau"><img src="assets/images/pic4.png" alt="Đi Xem Phim" loading="lazy"><span>Đi Xem Phim</span></div>
+                <div class="u-collage-item" data-caption="Nhắn Tin Trong Đêm"><img src="assets/images/pic5.png" alt="Nhắn Tin Trong Đêm" loading="lazy"><span>Nhắn Tin Đêm</span></div>
+                <div class="u-collage-item" data-caption="Khoảnh Khắc Ngọt Ngào"><img src="assets/images/pic6.png" alt="Hôn Nhau" loading="lazy"><span>Ngọt Ngào</span></div>
+              </div>
+            </div>
+
+            <!-- Kho Báu Kỷ Niệm (6 thẻ từ React Gallery.tsx) -->
+            <div class="unified-glass-card">
+              <h3 class="u-card-heading">💎 Kho Báu Kỷ Niệm</h3>
+              <div class="u-treasure-grid">
+                <div class="u-treasure-card" data-treasure="1"><span>📷</span><strong>Lần Đầu Gặp Gỡ</strong><small>Tháng 10, 2024</small></div>
+                <div class="u-treasure-card" data-treasure="2"><span>☕</span><strong>Những Buổi Trà Sữa</strong><small>Mỗi cuối tuần</small></div>
+                <div class="u-treasure-card" data-treasure="3"><span>🌙</span><strong>Tâm Sự Đêm Khuya</strong><small>2h sáng</small></div>
+                <div class="u-treasure-card" data-treasure="4"><span>🛵</span><strong>Những Chuyến Đi</strong><small>Phan Rí Cửa</small></div>
+                <div class="u-treasure-card" data-treasure="5"><span>🎵</span><strong>Giai Điệu Chung</strong><small>Playlist đôi</small></div>
+                <div class="u-treasure-card" data-treasure="6"><span>✨</span><strong>Ước Hẹn Tương Lai</strong><small>Mãi về sau</small></div>
+              </div>
+              <div class="u-treasure-detail hidden" id="u-treasure-detail"></div>
+            </div>
+
+            <!-- ✅ IG-Style Green Flags Bingo & First Impression vs. Now -->
+            <div class="unified-glass-card">
+              <h3 class="u-card-heading">✅ Bảng Green Flags Bingo Của Đôi Ta</h3>
+              <p style="font-size: 0.83rem; color: #6b4d5e; margin-bottom: 10px;">Chạm để đánh dấu những điều đúng với tụi mình nha 💚</p>
+              <div class="u-bingo-grid" id="u-bingo-grid">
+                <button type="button" class="u-bingo-cell">🛵 Đèo nhau trên Sirius đen</button>
+                <button type="button" class="u-bingo-cell">🪖 Cài quai nón hồng cho em</button>
+                <button type="button" class="u-bingo-cell">🧋 Dỗ dỗi bằng trà sữa</button>
+                <button type="button" class="u-bingo-cell">🎂 Nhớ sinh nhật 23/11</button>
+                <button type="button" class="u-bingo-cell">💚 Mã khóa 1314</button>
+                <button type="button" class="u-bingo-cell">🍲 Ăn lẩu cay chung</button>
+                <button type="button" class="u-bingo-cell">📸 Chụp Photobooth 4-cut</button>
+                <button type="button" class="u-bingo-cell">💌 Viết web riêng cho em</button>
+                <button type="button" class="u-bingo-cell">🫂 Ôm ấm trước hiên nhà</button>
+              </div>
+              <p class="u-bingo-status" id="u-bingo-status">Đã đánh dấu: 0 / 9 ô ✨</p>
+            </div>
+
+            <div class="unified-glass-card">
+              <div class="u-card-header-row">
+                <h3 class="u-card-heading">🔄 Ấn Tượng Đầu Tiên vs. Bây Giờ</h3>
+                <button type="button" class="u-mini-pill" id="u-then-now-toggle">🔄 Chạm Đổi Góc Nhìn</button>
+              </div>
+              <div class="u-then-now-box" id="u-then-now-box">
+                <strong>🕰️ Ngày Đầu (Tháng 03/2024):</strong>
+                <p>Nhắn một câu phải suy nghĩ nửa ngày vì ngại, chẳng ngờ lại hợp cạ và thương nhau đến tận bây giờ 💬</p>
+              </div>
+            </div>
+
+            <!-- 📊 Spotify-Wrapped Style 9:16 Summary Card (Cycle 4 + Cycle 17 Themes) -->
+            <div class="unified-glass-card u-wrapped-wrapper">
+              <div class="u-wrapped-themes" id="u-wrapped-themes" style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+                <button type="button" class="u-mini-pill active" data-wtheme="night">🌌 Đêm Sao</button>
+                <button type="button" class="u-mini-pill" data-wtheme="pink">🌸 Hồng Pastel</button>
+                <button type="button" class="u-mini-pill" data-wtheme="mint">💚 Xanh Mint</button>
+                <button type="button" class="u-mini-pill" data-wtheme="sunset">🌅 Hoàng Hôn</button>
+              </div>
+              <div class="u-wrapped-card" id="u-wrapped-card">
+                <div class="u-wrapped-badge">✨ OUR LOVE WRAPPED • 2024 – 2026</div>
+                <h3 class="u-wrapped-title">Khánh Đăng 💚 Khánh Ngân</h3>
+                <div class="u-wrapped-stat-big">
+                  <span id="u-wrapped-days">0</span>
+                  <small>Ngày Đồng Hành Từ 05/10/2024</small>
+                </div>
+                <div class="u-wrapped-grid">
+                  <div class="u-w-cell"><span>♍♐</span><strong>99.9%</strong><small>Xử Nữ &amp; Nhân Mã</small></div>
+                  <div class="u-w-cell"><span>🛵</span><strong>Sirius Đen</strong><small>Nón Hồng Pastel</small></div>
+                  <div class="u-w-cell"><span>🎵</span><strong>1314</strong><small>Mật Mã Vĩnh Cửu</small></div>
+                  <div class="u-w-cell"><span>📍</span><strong>Phan Rí</strong><small>Bờ Kè Biển Đêm</small></div>
+                </div>
+                <p class="u-wrapped-footer">“Mọi điều đẹp nhất đều dành riêng cho Khánh Ngân 🌸”</p>
+              </div>
+              <button type="button" class="u-action-btn pink" id="u-wrapped-download-btn">📸 Tải Thẻ Wrapped (9:16 PNG)</button>
+            </div>
+
+            <!-- Bản Đồ Ký Ức (Leaflet.js) -->
+            <div class="unified-glass-card">
+              <h3 class="u-card-heading">🗺️ Dù Cách Bao Xa (Phan Rí Cửa ↔ TP.HCM)</h3>
+              <div id="u-memory-map" class="u-map-box"></div>
+              <p class="u-map-distance" id="u-map-distance">Phan Rí Cửa ↔ Sài Gòn: Khoảng cách địa lý chẳng thể ngăn được trái tim hướng về nhau 💚</p>
+              <button class="u-action-btn pink" id="u-send-heart-btn">💖 Gửi Một Nhịp Tim Cho Nhau</button>
+            </div>
+
+            <!-- 🍲 Cycle 35: Kỷ Niệm Quán Ăn & Món Ngon Của Đôi Ta -->
+            <div class="unified-glass-card" id="u-foodie-box">
+              <h3 class="u-card-heading">🍲 Kỷ Niệm Quán Ăn &amp; Món Ngon Của Đôi Ta</h3>
+              <div class="u-mood-pills" id="u-food-pills">
+                <button type="button" class="u-mini-pill active" data-food="hotpot">🍲 Lẩu Bò Cay</button>
+                <button type="button" class="u-mini-pill" data-food="milktea">🧋 Trà Sữa</button>
+                <button type="button" class="u-mini-pill" data-food="cake">🍓 Bánh Kem Dâu</button>
+                <button type="button" class="u-mini-pill" data-food="snails">🐚 Ốc Cay Phan Rí</button>
+              </div>
+              <div class="u-bts-story" id="u-food-story">
+                <strong>🍲 Nồi Lẩu Bò Cay Cháy Lưỡi</strong>
+                <p>Mỗi lần hỏi "Em ăn gì?" đều là "Ăn gì cũng được", vậy mà hễ tấp vào quán lẩu cay là cô bé Nhân Mã lại ăn ngon lành đến đỏ cả mũi, đáng yêu hết nấc!</p>
+              </div>
+            </div>
+
+            <!-- ✈️ Cycle 29: Chuyến Đi Tương Lai Của Đôi Ta -->
+            <div class="unified-glass-card" id="u-future-trips-box">
+              <h3 class="u-card-heading">✈️ Chuyến Đi Tương Lai Của Đôi Ta (Chạm Để Khám Phá)</h3>
+              <div class="u-mood-pills" id="u-trip-pills">
+                <button type="button" class="u-mini-pill active" data-trip="dalat">🌲 Đà Lạt</button>
+                <button type="button" class="u-mini-pill" data-trip="phuquoc">🏝️ Phú Quốc</button>
+                <button type="button" class="u-mini-pill" data-trip="hoian">🏮 Hội An</button>
+                <button type="button" class="u-mini-pill" data-trip="hanoi">🍂 Hà Nội</button>
+              </div>
+              <div class="u-trip-story-box" id="u-trip-story-box">
+                <strong>🌲 Đà Lạt Mờ Sương Cùng Em</strong>
+                <p>Sáng sớm anh chở em đi săn mây, trưa ghé quán lẩu gà lá é ấm sực, tối nắm tay đi dạo chợ đêm ăn bánh tráng nướng và uống sữa đậu nành nóng hổi 🧣🍓</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 1.3: Tiếng Lòng (Thư 2 Chiều + Folded Letters + Lyrics) -->
+        <div class="ending-panel" id="ending-panel-letters">
+          <div class="unified-section-block">
+            <h2 class="unified-title">💌 Toàn Bộ Tiếng Lòng &amp; Lời Hứa</h2>
+            <p class="unified-subtitle">Nơi lưu giữ những dòng thư chân thành nhất giữa Đăng và Ngân.</p>
+
+            <!-- Thư 2 Chiều -->
+            <div class="unified-glass-card">
+              <div class="u-letter-tabs">
+                <button class="u-letter-tab active" data-ltab="dang">💌 Đăng → Ngân</button>
+                <button class="u-letter-tab" data-ltab="ngan">🌸 Ngân → Đăng</button>
+              </div>
+
+              <div class="u-letter-pane active" id="u-letter-dang">
+                <div class="u-card-header-row">
+                  <p class="u-letter-date" style="margin-bottom:0;">Ngày 27 Tháng 6 Năm 2026 • 19h35</p>
+                  <button type="button" class="u-mini-pill" id="u-letter-voice-btn">🔊 Nghe Đọc Tâm Thư</button>
+                </div>
+                <div class="u-letter-body" id="u-letter-dang-body">
+                  <p>Khi mà Ngân đọc được những dòng này chắc là tớ và Ngân đã làm lành lại rồi nhỉ, những thứ này tớ viết ngay cái hôm mà Ngân block tớ ấy hihi!</p>
+                  <p>Tớ chẳng biết nữa, khi mà lúc này đây tớ lại nhớ và yêu Ngân rất nhiều tựa thuở ban đầu. Chính điều gì đó trong tình yêu tớ dành cho Ngân đã giúp tớ làm ra được những chuyện mà từ nãy giờ Ngân đang thấy đây — nó là nội lực, là động lực để tớ có thể tiếp tục ở bên Ngân.</p>
+                  <p>Dù bao lần tôi có lỗi lầm hay khiến em buồn bã giận dữ, nhưng sau cùng em vẫn ở đây với tôi và đọc được những dòng này. Tôi cảm ơn Ngân, cảm ơn em vì đã luôn ở bên cạnh tui, luôn là người bạn thân, người tui thương nhất. <strong>Anh yêu Khánh Ngân ❤️</strong></p>
+                </div>
+                <div class="u-letter-sign">— Khánh Đăng —</div>
+              </div>
+
+              <div class="u-letter-pane hidden" id="u-letter-ngan">
+                <p class="u-letter-date">Góc Hồi Âm 1-Chạm Của Khánh Ngân 🌸</p>
+                <div id="u-ngan-saved-box" class="u-ngan-saved hidden">
+                  <p id="u-ngan-saved-text"></p>
+                  <small id="u-ngan-saved-time"></small>
+                </div>
+                <p style="font-size: 0.84rem; color: #6b4d5e; margin-bottom: 10px;">Chạm vào một lời nhắn bên dưới để gửi ngay cho Đăng (không cần gõ chữ):</p>
+                <div class="u-tap-chips-grid" id="u-ngan-reply-chips">
+                  <button type="button" class="u-tap-chip" data-reply="Em đọc hết rồi, đang mỉm cười rất tươi nè 🌸">🌸 Em đang mỉm cười nè</button>
+                  <button type="button" class="u-tap-chip" data-reply="Nhớ chàng trai Sirius đen lắm đó 💚">💚 Nhớ anh lắm đó</button>
+                  <button type="button" class="u-tap-chip" data-reply="Cuối tuần chở em đi dạo bờ kè tiếp nha 🛵">🛵 Chở em đi dạo nha</button>
+                  <button type="button" class="u-tap-chip" data-reply="Cảm ơn anh vì tất cả những điều dịu dàng này 💖">💖 Thương anh nhiều lắm</button>
+                  <button type="button" class="u-tap-chip" data-reply="Gửi anh một cái ôm thật chặt từ xa nè 🫂">🫂 Ôm anh một cái thật chặt</button>
+                  <button type="button" class="u-tap-chip" data-reply="Mãi bên nhau như lời hứa 1314 nha ✨">✨ Mãi bên nhau 1314</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 💭 Cycle 25: Những Điều Anh Chưa Kịp Nói -->
+            <div class="unified-glass-card">
+              <h3 class="u-card-heading">🌷 Những Điều Nhỏ Xíu Anh Luôn Nhớ Về Em</h3>
+              <div class="u-unspoken-list">
+                <div class="u-unspoken-item">
+                  <strong>🪖 Chiếc nón bảo hiểm hồng pastel &amp; hai lọn tóc râu tôm</strong>
+                  <p>Mỗi lần em đội chiếc nón hồng ngồi sau xe, nhìn qua gương chiếu hậu thấy hai lọn tóc râu tôm bay nhẹ trong gió là tự nhiên bao nhiêu mệt mỏi trong anh tan biến hết.</p>
+                </div>
+                <div class="u-unspoken-item">
+                  <strong>🏡 Khoảnh khắc đứng trước hiên nhà đèn vàng</strong>
+                  <p>Lúc đưa em về tới tiệm tạp hóa của ba, hai đứa cứ đứng lưu luyến mãi chẳng muốn nói lời tạm biệt. Chỉ một cái ôm thật ấm trước khi về cũng đủ làm anh vui suốt cả tuần.</p>
+                </div>
+                <div class="u-unspoken-item">
+                  <strong>💖 Cảm ơn cô gái Nhân Mã đã bao dung cho Xử Nữ</strong>
+                  <p>Anh biết mình đôi lúc vụng về và hay làm em buồn, nhưng cảm ơn em vì sau tất cả vẫn chọn ở lại, lắng nghe và cho anh cơ hội sửa sai để yêu em tốt hơn mỗi ngày.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Folded Letters (3 Cảm ơn + 3 Lời hứa) -->
+            <div class="unified-glass-card">
+              <h3 class="u-card-heading">✉️ Chạm Để Mở Từng Lá Thư Nhỏ</h3>
+              <div class="u-folded-grid">
+                <div class="u-folded-item" data-opened="false">
+                  <div class="u-folded-front">💚 Lời Cảm Ơn #1 (Chạm mở)</div>
+                  <div class="u-folded-back">Cảm ơn Ngân vì đã ở bên tớ suốt ngần ấy tháng ngày. Không phải ai cũng chịu được tính tớ đâu, mà cậu thì vẫn ở đây.</div>
+                </div>
+                <div class="u-folded-item" data-opened="false">
+                  <div class="u-folded-front">🌸 Lời Cảm Ơn #2 (Chạm mở)</div>
+                  <div class="u-folded-back">Cảm ơn cậu vì luôn quan tâm tớ theo cách dịu dàng nhất mà không ai khác làm được.</div>
+                </div>
+                <div class="u-folded-item" data-opened="false">
+                  <div class="u-folded-front">💖 Lời Hứa #1 (Chạm mở)</div>
+                  <div class="u-folded-back">Tớ hứa sẽ đối xử với Ngân xứng đáng hơn những gì cậu đã dành cho tớ, không để cậu phải chờ đợi hay tủi thân nữa.</div>
+                </div>
+                <div class="u-folded-item" data-opened="false">
+                  <div class="u-folded-front">🛵 Lời Hứa #2 (Chạm mở)</div>
+                  <div class="u-folded-back">Chiếc Sirius đen và mũ bảo hiểm hồng pastel sẽ luôn sẵn sàng chở em đi qua mọi cung đường bình yên nhất.</div>
+                </div>
+              </div>
+              <!-- Cycle 34: 6 Lời Hứa Nhỏ Hàng Ngày Của Chàng Trai Xử Nữ -->
+              <div class="u-virgo-promises" id="u-virgo-promises">
+                <h4 class="u-vp-title">♍ 6 Lời Hứa Nhỏ Hàng Ngày Dành Cho Khánh Ngân (Chạm Từng Thẻ)</h4>
+                <div class="u-vp-grid" id="u-vp-grid">
+                  <button type="button" class="u-vp-card" data-vp="1"><span>1️⃣</span> Luôn cài quai nón hồng cho em trước khi chạy xe 🪖</button>
+                  <button type="button" class="u-vp-card" data-vp="2"><span>2️⃣</span> Không bao giờ để em đi ngủ với nỗi buồn trong lòng 🌙</button>
+                  <button type="button" class="u-vp-card" data-vp="3"><span>3️⃣</span> Luôn lắng nghe em tâm sự dù câu chuyện dài tới đâu 💬</button>
+                  <button type="button" class="u-vp-card" data-vp="4"><span>4️⃣</span> Nhường em miếng ngon nhất trong mọi bữa ăn 🍲</button>
+                  <button type="button" class="u-vp-card" data-vp="5"><span>5️⃣</span> Chụp thật nhiều ảnh đẹp và lưu giữ mọi kỷ niệm của đôi ta 📸</button>
+                  <button type="button" class="u-vp-card" data-vp="6"><span>6️⃣</span> Giữ trọn lời hứa 1314 và thương em nhiều hơn mỗi ngày 💖</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 📘 Cycle 31: Từ Điển Ký Hiệu Riêng Của Đôi Ta -->
+            <div class="unified-glass-card" id="u-lore-dict-box">
+              <h3 class="u-card-heading">📘 Từ Điển Ký Hiệu Riêng Của Đăng &amp; Ngân</h3>
+              <div class="u-mood-pills" id="u-lore-pills">
+                <button type="button" class="u-mini-pill active" data-lore="0510">📅 05/10</button>
+                <button type="button" class="u-mini-pill" data-lore="1314">🔐 1314</button>
+                <button type="button" class="u-mini-pill" data-lore="sirius">🛵 Sirius Đen</button>
+                <button type="button" class="u-mini-pill" data-lore="nonhong">🪖 Nón Hồng</button>
+                <button type="button" class="u-mini-pill" data-lore="rautom">🌸 Tóc Râu Tôm</button>
+                <button type="button" class="u-mini-pill" data-lore="nickjudy">🦊🐰 Nick &amp; Judy</button>
+              </div>
+              <div class="u-lore-meaning" id="u-lore-meaning">
+                <strong>📅 05/10/2024 — Cột Mốc Định Mệnh:</strong>
+                <p>Đêm bờ kè biển Phan Rí Cửa nơi anh lấy hết dũng khí ngỏ lời và nhận được tiếng "Yêu anh" ngọt ngào nhất đời mình.</p>
+              </div>
+            </div>
+
+            <!-- 📻 Late-Night Couple Radio (1-Tap Channels) -->
+            <div class="unified-glass-card u-radio-card">
+              <div class="u-card-header-row">
+                <h3 class="u-card-heading">📻 Đài Phát Thanh Kỷ Niệm</h3>
+                <span class="u-mini-pill" id="u-radio-status">● Sẵn sàng phát</span>
+              </div>
+              <div class="u-radio-display" id="u-radio-display">
+                Chạm một tần số bên dưới để nghe tâm sự đêm khuya của Đăng nhé 🎧
+              </div>
+              <div class="u-tap-chips-grid" id="u-radio-channels">
+                <button type="button" class="u-tap-chip" data-freq="05.10 MHz" data-msg="📻 Tần số 05/10: Đêm bờ kè biển Phan Rí hôm ấy, tiếng sóng lớn lắm nhưng vẫn không át nổi tiếng tim anh đập vì em 💚">📻 05.10 MHz • Đêm Tỏ Tình</button>
+                <button type="button" class="u-tap-chip" data-freq="23.11 MHz" data-msg="📻 Tần số 23/11: Cảm ơn ngày hôm ấy đã mang cô gái Nhân Mã râu tôm đáng yêu nhất đến bên đời anh 🌸">📻 23.11 MHz • Công Chúa Nhân Mã</button>
+                <button type="button" class="u-tap-chip" data-freq="13.14 MHz" data-msg="📻 Tần số 1314: Dù mai này có bận rộn hay xa cách bao nhiêu cây số, anh vẫn luôn ở đây chờ em 🛵💖">📻 13.14 MHz • Lời Hứa Mãi Mãi</button>
+              </div>
+            </div>
+
+            <!-- 🎶 Cycle 38: Những Bài Hát Gắn Với Kỷ Niệm Đôi Ta -->
+            <div class="unified-glass-card" id="u-songs-story-box">
+              <h3 class="u-card-heading">🎶 Những Ca Khúc Gắn Với Kỷ Niệm Đôi Ta</h3>
+              <div class="u-mood-pills" id="u-song-story-pills">
+                <button type="button" class="u-mini-pill active" data-sstory="akdkd">🎵 Anh Không Đi Khỏi Đây</button>
+                <button type="button" class="u-mini-pill" data-sstory="nnca">💖 Nơi Này Có Anh</button>
+                <button type="button" class="u-mini-pill" data-sstory="tehn">🍓 Thích Em Hơi Nhiều</button>
+                <button type="button" class="u-mini-pill" data-sstory="nil">🌊 Người Im Lặng Gặp Người Hay Nói</button>
+              </div>
+              <div class="u-bts-story" id="u-song-story-body">
+                <strong>🎵 Anh Không Đi Khỏi Đây — Openverse By Dally</strong>
+                <p>Bài hát mang trọn tâm trạng của những đêm thức khuya, dù từng lo sợ mất nhau nhưng sau cùng vẫn chọn ở lại nắm chặt tay Khánh Ngân.</p>
+              </div>
+            </div>
+
+            <!-- Lyrics Player: Anh Không Đi Khỏi Đây -->
+            <div class="unified-glass-card">
+              <div class="u-card-header-row">
+                <div>
+                  <h3 class="u-card-heading">🎵 Anh Không Đi Khỏi Đây</h3>
+                  <small style="opacity:0.75;">Openverse By Dally</small>
+                </div>
+                <button class="u-mini-pill" id="u-lyrics-scroll-btn">▶ Tự Động Cuộn Lời</button>
+              </div>
+              <div class="u-lyrics-box" id="u-lyrics-box">
+                <p>Anh có một người</p>
+                <p>Một người luôn bên anh, yêu thứ anh làm</p>
+                <p>Cả hai không ai giận ai lúc hai ba giờ</p>
+                <p>Và không ai để ai phải thức trông chờ</p>
+                <p>Vì đâu ngờ sẽ nhớ em nhiều như này</p>
+                <p>Từng ngày đêm bóng hình em đang bủa vây</p>
+                <p>Giờ anh cạnh đây — Nhìn người anh yêu nắm lấy tay</p>
+                <p>Thôi thì anh nên vẫn ở đây...</p>
+                <p>Cầm trong tay một hơi ấm rất quen</p>
+                <p>Giờ anh muốn đi thật xa, nơi nào luôn có hình bóng em 💚</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 1.4: Vương Quốc Của Khánh Ngân -->
+        <div class="ending-panel" id="ending-panel-ngan">
+          <div class="unified-section-block">
+            <h2 class="unified-title" style="color: var(--pink-600);">🌸 Vương Quốc Của Khánh Ngân ♐</h2>
+            <p class="unified-subtitle">Mọi góc nhỏ ở đây đều được tạo ra để làm em cười mỗi ngày.</p>
+
+            <div class="unified-glass-card ngan-spotlight">
+              <div class="u-ngan-badge" id="u-time-greeting-badge">♐ Nhân Mã • 23/11/2007 • Em Bé Nón Hồng</div>
+              <div class="u-visit-badge" id="u-visit-count-badge">🌸 Lần ghé thăm thứ 1 của Khánh Ngân</div>
+              <h3>Nguyễn Mỹ Khánh Ngân</h3>
+              <p>Cô gái có mái tóc dài với hai lọn râu tôm đáng yêu, nụ cười làm tan chảy mọi mệt mỏi và là lý do khiến thế giới này trở nên rực rỡ hơn bao giờ hết.</p>
+              
+              <!-- Long-Press Virtual Hug Widget -->
+              <div class="u-hug-box">
+                <button type="button" class="u-hug-btn" id="u-hug-btn">
+                  <span class="u-hug-ring"></span>
+                  <span class="u-hug-icon">🫂💖</span>
+                  <span class="u-hug-label" id="u-hug-label">Chạm &amp; Giữ Để Ôm Đăng (0.0s)</span>
+                </button>
+                <p class="u-hug-status" id="u-hug-status">Nhấn giữ nút này bất cứ khi nào Ngân cần một cái ôm thật ấm từ anh nha 💚</p>
+              </div>
+
+              <!-- 1-Tap Virtual Gift Shower -->
+              <div class="u-gift-shower-box">
+                <p class="u-mini-section-label">🎁 Chạm để nhận mưa quà tặng nhỏ xinh:</p>
+                <div class="u-gift-pills">
+                  <button type="button" class="u-gift-pill" data-emoji="💐" data-msg="Tặng công chúa nón hồng một bó hoa thật thơm nè 💐">💐 Bó Hoa</button>
+                  <button type="button" class="u-gift-pill" data-emoji="🦊🐰" data-msg="Móc khóa Nick & Judy luôn nhắc hai đứa nhớ về nhau 🦊🐰">🦊🐰 Nick &amp; Judy</button>
+                  <button type="button" class="u-gift-pill" data-emoji="🍓" data-msg="Kẹo dâu ngọt ngào cho cô gái đáng yêu nhất trần đời 🍓">🍓 Kẹo Dâu</button>
+                  <button type="button" class="u-gift-pill" data-emoji="🎀" data-msg="Cài thêm chiếc nơ xinh lên mái tóc râu tôm nha 🎀">🎀 Nơ Xinh</button>
+                </div>
+                <p class="u-gift-toast" id="u-gift-toast"></p>
+              </div>
+
+              <div class="u-ngan-shortcuts">
+                <button class="u-shortcut-btn" id="u-open-movie-theater-2">🎬 Xem Phim Kỷ Niệm</button>
+                <button class="u-shortcut-btn" data-jump-ending="hub">🏡 Mở Vườn Yêu (13 Góc Nhỏ)</button>
+                <button class="u-shortcut-btn" data-jump-ending="universe">🌌 Ngắm Vũ Trụ Ảnh</button>
+                <button class="u-shortcut-btn" data-jump-ending="arcade">🎮 Chơi Mini Game</button>
+                <button class="u-shortcut-btn" id="u-open-wallet-comic-2">📖 Xem Truyện Chiếc Ví QR</button>
+                <button class="u-shortcut-btn" id="u-save-keepsake-btn">📸 Tải Thiệp Kỷ Niệm (PNG)</button>
+                <button class="u-shortcut-btn" id="u-random-sweet-btn">🎲 Rút 1 Câu Thương Ngẫu Nhiên</button>
+              </div>
+              <p class="u-random-sweet-box hidden" id="u-random-sweet-box"></p>
+            </div>
+
+            <!-- 🛵 Interactive 1-Tap Sirius Ride Cruise -->
+            <div class="unified-glass-card u-sirius-card">
+              <h3 class="u-card-heading">🛵 Chuyến Xe Sirius Đưa Em Đi Dạo</h3>
+              <div class="u-sirius-road" id="u-sirius-road">
+                <div class="u-sirius-sky" id="u-sirius-sky">🌅</div>
+                <div class="u-sirius-bike" id="u-sirius-bike">🛵💨</div>
+                <div class="u-sirius-line"></div>
+              </div>
+              <p class="u-sirius-story" id="u-sirius-story">Chạm vào một điểm đến bên dưới để anh chở em đi hóng gió nha 💕</p>
+              <div class="u-tap-chips-grid" id="u-sirius-stops">
+                <button type="button" class="u-tap-chip selected" data-pos="12" data-sky="🌊" data-story="Bờ kè biển Phan Rí lộng gió, sóng vỗ rì rào và có hai đứa mình nắm tay nhau 🌊💚">🌊 Bờ Kè Phan Rí</button>
+                <button type="button" class="u-tap-chip" data-pos="38" data-sky="🍓" data-story="Tấp vào tiệm trà dâu quen thuộc, Ngân gọi món em thích còn anh ngồi ngắm em cười 🍓✨">🍓 Tiệm Trà Dâu</button>
+                <button type="button" class="u-tap-chip" data-pos="64" data-sky="🎡" data-story="Chạy tà tà qua phố đêm lung linh ánh đèn, gió mát rượi sau lưng chiếc Sirius đen 🎡🛵">🎡 Phố Đêm Lung Linh</button>
+                <button type="button" class="u-tap-chip" data-pos="86" data-sky="🏡" data-story="Đưa em về tới hiên nhà đèn vàng ấm áp, ôm tạm biệt một cái thật chặt rồi mới chịu về 🏡🫂">🏡 Hiên Nhà Đèn Vàng</button>
+              </div>
+            </div>
+
+            <!-- 🎡 1-Tap Love Spin Wheel -->
+            <div class="unified-glass-card u-wheel-card">
+              <h3 class="u-card-heading">🎡 Hôm Nay Anh Chiều Em Gì? (Chạm Để Quay)</h3>
+              <p style="font-size: 0.84rem; color: #6b4d5e; margin-bottom: 12px;">Không cần nghĩ "ăn gì cũng được" nữa, chạm 1 cái để vũ trụ chọn giúp Ngân nha!</p>
+              <div class="u-wheel-stage">
+                <div class="u-wheel-pointer">🔻</div>
+                <div class="u-wheel-disc" id="u-wheel-disc">
+                  <span class="w-slice s1">🍲 Lẩu</span>
+                  <span class="w-slice s2">🧋 Trà Sữa</span>
+                  <span class="w-slice s3">🌊 Biển</span>
+                  <span class="w-slice s4">🫂 Ôm 10s</span>
+                  <span class="w-slice s5">🍓 Bánh Dâu</span>
+                  <span class="w-slice s6">🎬 Xem Phim</span>
+                </div>
+              </div>
+              <button type="button" class="u-action-btn pink" id="u-wheel-spin-btn">✨ Chạm Quay Phần Thưởng Cho Ngân</button>
+              <p class="u-wheel-result hidden" id="u-wheel-result"></p>
+            </div>
+
+            <!-- 🔮 1-Tap Daily Love Tarot (3D Flip Cards) -->
+            <div class="unified-glass-card u-tarot-card-box">
+              <h3 class="u-card-heading" style="text-align: center;">🔮 Bói Bài Tình Yêu Hôm Nay (Chạm Để Lật)</h3>
+              <p style="font-size: 0.84rem; color: #6b4d5e; text-align: center; margin-bottom: 12px;">Chọn 1 lá bài bất kỳ để xem thông điệp vũ trụ gửi riêng cho Khánh Ngân hôm nay ✨</p>
+              <div class="u-tarot-grid" id="u-tarot-grid">
+                <button type="button" class="u-tarot-card" data-tarot="0">
+                  <div class="u-tarot-inner">
+                    <div class="u-tarot-front">🌙<br><small>Lá Tình Cảm</small></div>
+                    <div class="u-tarot-back">💖 Có người đang nhớ đến nụ cười của em rất nhiều đó!</div>
+                  </div>
+                </button>
+                <button type="button" class="u-tarot-card" data-tarot="1">
+                  <div class="u-tarot-inner">
+                    <div class="u-tarot-front">☀️<br><small>Lá May Mắn</small></div>
+                    <div class="u-tarot-back">🌸 Hôm nay mọi việc của Ngân đều suôn sẻ &amp; nhận được một bất ngờ ngọt ngào!</div>
+                  </div>
+                </button>
+                <button type="button" class="u-tarot-card" data-tarot="2">
+                  <div class="u-tarot-inner">
+                    <div class="u-tarot-front">✨<br><small>Lá Hẹn Ước</small></div>
+                    <div class="u-tarot-back">🛵 Sắp có một chuyến đi dạo mát trên chiếc Sirius đen cùng nhau rồi nha!</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- 💭 1-Tap Mood Check-in History (Cycle 10) -->
+            <div class="unified-glass-card">
+              <h3 class="u-card-heading">💭 Hôm Nay Khánh Ngân Thấy Sao? (Chạm 1 Lần)</h3>
+              <div class="u-mood-pills" id="u-mood-checkin-pills">
+                <button type="button" class="u-mini-pill u-mood-pick" data-mood="🥰 Hạnh Phúc" data-reply="Thấy Ngân vui là anh cũng hạnh phúc lây cả ngày luôn đó 💚">🥰 Hạnh Phúc</button>
+                <button type="button" class="u-mini-pill u-mood-pick" data-mood="🌸 Bình Yên" data-reply="Mong sự bình yên này sẽ luôn ôm lấy em mỗi ngày 🌸">🌸 Bình Yên</button>
+                <button type="button" class="u-mini-pill u-mood-pick" data-mood="🥺 Nhớ Anh" data-reply="Anh cũng đang nhớ cô bé nón hồng của anh lắm nè, nhắn anh liền nha 🫂">🥺 Nhớ Anh</button>
+                <button type="button" class="u-mini-pill u-mood-pick" data-mood="😴 Hơi Mệt" data-reply="Thương em bé, nghỉ ngơi uống nước ấm rồi tựa vào anh một chút nhé 💖">😴 Hơi Mệt</button>
+                <button type="button" class="u-mini-pill u-mood-pick" data-mood="🍓 Thèm Trà Sữa" data-reply="Đã ghi nhận đơn trà sữa cho công chúa — chờ Sirius giao tới nha 🛵🧋">🍓 Thèm Trà Sữa</button>
+              </div>
+              <p class="u-mood-reply" id="u-mood-reply"></p>
+              <div class="u-mood-history-list" id="u-mood-history-list"></div>
+            </div>
+
+            <!-- 📆 Cycle 30: 7 Thông Điệp Cho 7 Ngày Trong Tuần -->
+            <div class="unified-glass-card" id="u-weekday-notes-box">
+              <h3 class="u-card-heading">📆 Thông Điệp Mỗi Ngày Trong Tuần</h3>
+              <div class="u-weekday-pills" id="u-weekday-pills">
+                <button type="button" class="u-mini-pill" data-wday="1">T2</button>
+                <button type="button" class="u-mini-pill" data-wday="2">T3</button>
+                <button type="button" class="u-mini-pill" data-wday="3">T4</button>
+                <button type="button" class="u-mini-pill" data-wday="4">T5</button>
+                <button type="button" class="u-mini-pill" data-wday="5">T6</button>
+                <button type="button" class="u-mini-pill" data-wday="6">T7</button>
+                <button type="button" class="u-mini-pill" data-wday="0">CN</button>
+              </div>
+              <p class="u-weekday-msg" id="u-weekday-msg"></p>
+            </div>
+
+            <!-- 💖 Cycle 27: 10 Lý Do Anh Thương Khánh Ngân (1-Tap Cards) -->
+            <div class="unified-glass-card">
+              <div class="u-card-header-row">
+                <h3 class="u-card-heading">💖 10 Điều Khiến Anh Thương Khánh Ngân</h3>
+                <button type="button" class="u-mini-pill" id="u-reasons-all-btn">✨ Mở Tất Cả</button>
+              </div>
+              <div class="u-reasons10-grid" id="u-reasons10-grid"></div>
+            </div>
+
+            <!-- 🏆 Love Achievements & Badges (Cycle 5) -->
+            <div class="unified-glass-card">
+              <h3 class="u-card-heading">🏆 Huy Hiệu Kỷ Niệm Của Khánh Ngân</h3>
+              <p style="font-size: 0.82rem; color: #6b4d5e; margin-bottom: 10px;">Tự động mở khóa khi Ngân chạm và khám phá thế giới nhỏ này ✨</p>
+              <div class="u-badges-grid" id="u-badges-grid">
+                <div class="u-badge-item unlocked" data-badge="visit"><span>🌸</span><strong>Công Chúa Ghé Thăm</strong><small>Đã mở cửa trái tim</small></div>
+                <div class="u-badge-item" data-badge="hug"><span>🫂</span><strong>Cái Ôm Ấm Áp</strong><small>Chạm giữ ôm Đăng</small></div>
+                <div class="u-badge-item" data-badge="tarot"><span>🔮</span><strong>Thông Điệp Vũ Trụ</strong><small>Lật bài Tarot 3D</small></div>
+                <div class="u-badge-item" data-badge="bingo"><span>💚</span><strong>100% Green Flag</strong><small>Đánh dấu Bingo</small></div>
+              </div>
+            </div>
+
+            <!-- 🛠️ Cycle 33: Hậu Trường Làm Web Tặng Em -->
+            <div class="unified-glass-card" id="u-behind-scenes-box">
+              <h3 class="u-card-heading">🛠️ Chuyện Hậu Trường: Đăng Làm Web Tặng Em</h3>
+              <div class="u-mood-pills" id="u-bts-pills">
+                <button type="button" class="u-mini-pill active" data-bts="why">💌 Vì Sao Làm Web?</button>
+                <button type="button" class="u-mini-pill" data-bts="pin">🔐 Ý Nghĩa 1314</button>
+                <button type="button" class="u-mini-pill" data-bts="color">🎨 Hồng &amp; Mint</button>
+                <button type="button" class="u-mini-pill" data-bts="agy">🤖 Antigravity</button>
+              </div>
+              <div class="u-bts-story" id="u-bts-story">
+                <strong>💌 Vì sao anh lại tự làm cả một trang web cho Ngân?</strong>
+                <p>Vì tin nhắn rồi cũng sẽ trôi đi, còn một thế giới nhỏ nằm trên web thì bất cứ lúc nào em nhớ anh hay thấy mệt mỏi, chỉ cần mở ra chạm nhẹ là mọi kỷ niệm đều ở đây chờ em 🌸</p>
+              </div>
+            </div>
+
+            <div class="unified-glass-card u-messenger-modern">
+              <h3>💬 Trò Chuyện Cùng Đăng Bất Cứ Lúc Nào</h3>
+              <p>Khi nào Ngân muốn kể chuyện vui, chuyện buồn hay chỉ đơn giản là nhớ anh một chút — bấm vào đây nha!</p>
+              <a href="https://m.me/0510.dally" target="_blank" class="u-messenger-btn">
+                💌 Nhắn Tin Cho Khánh Đăng Ngay
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Memories & Soundscapes -->
+        <div class="ending-panel" id="ending-panel-memories">
+          <!-- 3D Memory Card Stack -->
+          <div class="card-stack-container">
+            <div class="card-stack" id="card-stack">
+              <div class="stack-card active" data-index="0">
+                <span class="card-heart">❤️</span>
+                <p>"Vì nụ cười dịu dàng của em với chiếc nón hồng pastel luôn làm bừng sáng trái tim anh."</p>
+              </div>
+              <div class="stack-card" data-index="1">
+                <span class="card-heart">🌸</span>
+                <p>"Vì những buổi chiều đi dạo bờ kè biển Phan Rí, lắng nghe tiếng sóng cùng em thật bình yên."</p>
+              </div>
+              <div class="stack-card" data-index="2">
+                <span class="card-heart">🏍️</span>
+                <p>"Vì anh luôn muốn chở em trên chiếc Sirius đen, cùng nón mint xanh đi qua mọi nẻo đường."</p>
+              </div>
+              <div class="stack-card" data-index="3">
+                <span class="card-heart">✨</span>
+                <p>"Lời hứa: Anh sẽ luôn ở bên che chở, tôn trọng, yêu thương và mãi là chỗ dựa vững chắc cho em."</p>
+              </div>
+            </div>
+            <div class="stack-controls">
+              <button class="stack-btn" id="stack-prev">‹</button>
+              <span class="stack-indicator" id="stack-indicator">1 / 4</span>
+              <button class="stack-btn" id="stack-next">›</button>
+            </div>
+          </div>
+
+          <!-- Nature Soundscapes Control -->
+          <div class="soundscapes-bar">
+            <p class="soundscapes-title">Không gian âm thanh thư giãn 🎧</p>
+            <div class="soundscape-btns">
+              <button class="soundscape-btn" data-sound="waves" title="Sóng biển Phan Rí">🌊 Sóng biển</button>
+              <button class="soundscape-btn" data-sound="rain" title="Mưa đêm dịu êm">🌧️ Mưa đêm</button>
+              <button class="soundscape-btn" data-sound="stars" title="Nhạc đêm tĩnh lặng">🌌 Đêm sao</button>
+              <button class="soundscape-btn" data-sound="fire" title="Lửa trại ấm áp">🔥 Lửa trại</button>
+            </div>
+            <div class="u-ambient-mixer" id="u-ambient-mixer">
+              <small style="display:block; margin: 10px 0 6px; color: #6b4d5e; font-weight: 600;">🎚️ Trộn nhiều âm thanh cùng lúc (1-Chạm):</small>
+              <div class="u-mixer-pills">
+                <button type="button" class="u-mini-pill u-mix-btn" data-mix="rain">🌧️ Mưa Êm</button>
+                <button type="button" class="u-mini-pill u-mix-btn" data-mix="waves">🌊 Sóng Phan Rí</button>
+                <button type="button" class="u-mini-pill u-mix-btn" data-mix="chime">🎐 Chuông Gió</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Memory Jar Button -->
+          <div class="memory-jar-container">
+            <button class="memory-jar-btn" id="memory-jar-btn">
+              <span class="jar-icon">🫙✨</span>
+              <span class="jar-text">Mở hũ lời thương tình yêu 💌</span>
+            </button>
+          </div>
+
+          <!-- Cycle 12: 1-Tap Themed Love Notes -->
+          <div class="unified-glass-card u-topic-notes-box" id="u-topic-notes-box" style="margin: 14px 0;">
+            <h3 class="u-card-heading" style="text-align: center;">💌 Lời Nhắn Theo Tâm Trạng (Chạm 1 Lần)</h3>
+            <div class="u-mood-pills" id="u-topic-pills">
+              <button type="button" class="u-mini-pill u-topic-btn" data-topic="night">🌙 Chúc Ngủ Ngon</button>
+              <button type="button" class="u-mini-pill u-topic-btn" data-topic="morning">☀️ Chào Buổi Sáng</button>
+              <button type="button" class="u-mini-pill u-topic-btn" data-topic="cheer">💪 Động Viên</button>
+              <button type="button" class="u-mini-pill u-topic-btn" data-topic="sirius">🛵 Nhớ Sirius</button>
+            </div>
+            <div class="u-topic-note-display" id="u-topic-note-display">
+              Chạm một chủ đề bên trên để rút một lời nhắn riêng từ Đăng nha 🌸
+            </div>
+          </div>
+
+          <!-- Cycle 26: 20 Mẩu Chuyện Đời Thường Của Đôi Ta -->
+          <div class="unified-glass-card u-stories-20-box" style="margin: 14px 0;">
+            <div class="u-card-header-row">
+              <h3 class="u-card-heading">📜 20 Mẩu Chuyện Đời Thường Của Đôi Ta</h3>
+              <span class="u-mini-pill" id="u-story20-counter">Chuyện 1 / 20</span>
+            </div>
+            <div class="u-story20-card" id="u-story20-card">
+              <strong id="u-story20-title">1. Cây Kẹo Mút Vị Dâu &amp; 3 Phút Trễ Hẹn</strong>
+              <p id="u-story20-text">Hôm đó anh chạy vội tới điểm hẹn trễ mất 3 phút 24 giây, vừa thấy em chu môi dỗi là móc ngay cây kẹo mút dâu giấu sẵn ra dỗ dành.</p>
+            </div>
+            <div class="u-story20-nav">
+              <button type="button" class="u-mini-pill" id="u-story20-prev">‹ Trước</button>
+              <button type="button" class="u-mini-pill" id="u-story20-rand">🎲 Ngẫu Nhiên</button>
+              <button type="button" class="u-mini-pill" id="u-story20-next">Sau ›</button>
+            </div>
+          </div>
+
+          <!-- Hanging Polaroid Photo Gallery -->
+          <div class="polaroid-gallery-container">
+            <p class="gallery-title">Thước Phim Tỏ Tình Polaroid 📸</p>
+            <div class="polaroid-string-lights">
+              <div class="polaroid-card tilt-left" data-scene="1">
+                <div class="peg">📌</div>
+                <div class="polaroid-img" style="background-image: url('assets/scene-01.png');"></div>
+                <p class="polaroid-caption">Chuyến xe Quốc lộ 1A 🚌</p>
+              </div>
+              <div class="polaroid-card tilt-right" data-scene="7">
+                <div class="peg">📌</div>
+                <div class="polaroid-img" style="background-image: url('assets/scene-07.png');"></div>
+                <p class="polaroid-caption">Bờ kè biển Phan Rí 🌊</p>
+              </div>
+              <div class="polaroid-card tilt-left" data-scene="8">
+                <div class="peg">📌</div>
+                <div class="polaroid-img" style="background-image: url('assets/scene-08.png');"></div>
+                <p class="polaroid-caption">Tỏ tình dưới trời sao 💫</p>
+              </div>
+              <div class="polaroid-card tilt-right" data-scene="10">
+                <div class="peg">📌</div>
+                <div class="polaroid-img" style="background-image: url('assets/scene-10.png');"></div>
+                <p class="polaroid-caption">Phố đêm trên Sirius 🏍️</p>
+              </div>
+            </div>
+            <div style="text-align: center; margin-top: 14px;">
+              <button class="album-open-all-btn" id="open-polaroid-album-btn">📖 Mở Xem Trọn Vẹn 14 Khung Hình Kỷ Niệm</button>
+            </div>
+            <!-- 📌 Interactive Flipping Polaroid Scrapbook (Dribbble/CodePen Style) -->
+            <div class="unified-glass-card" style="margin-top: 18px;">
+              <h3 class="u-card-heading">📌 Bảng Ghim Polaroid (Chạm Để Lật Mặt Sau)</h3>
+              <div class="u-scrapbook-grid" id="u-scrapbook-grid">
+                <div class="u-scrap-card">
+                  <div class="u-scrap-inner">
+                    <div class="u-scrap-front"><img src="assets/images/pic1.png" alt="Kỷ niệm 1" loading="lazy"><span>05/10/2024 💚</span></div>
+                    <div class="u-scrap-back">“Khoảnh khắc em gật đầu đồng ý ở bờ kè biển Phan Rí — anh nhớ mãi!”</div>
+                  </div>
+                </div>
+                <div class="u-scrap-card">
+                  <div class="u-scrap-inner">
+                    <div class="u-scrap-front"><img src="assets/images/pic2.png" alt="Kỷ niệm 2" loading="lazy"><span>Sirius Đen 🛵</span></div>
+                    <div class="u-scrap-back">“Chỉ cần ngồi sau xe anh, đường xa mấy cũng hóa thật gần.”</div>
+                  </div>
+                </div>
+                <div class="u-scrap-card">
+                  <div class="u-scrap-inner">
+                    <div class="u-scrap-front"><img src="assets/images/pic6.png" alt="Kỷ niệm 3" loading="lazy"><span>Ngọt Ngào 💖</span></div>
+                    <div class="u-scrap-back">“Mọi bình yên của anh gói gọn trong nụ cười của Khánh Ngân.”</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 🎞️ Auto-Playing Memory Slideshow -->
+          <div class="unified-glass-card u-slideshow-card" style="margin-top: 18px;">
+            <div class="u-card-header-row">
+              <h3 class="u-card-heading">🎞️ Trình Chiếu Kỷ Niệm Tự Động</h3>
+              <button type="button" class="u-mini-pill" id="u-slideshow-toggle">⏸ Tạm Dừng</button>
+            </div>
+            <div class="u-slideshow-stage" id="u-slideshow-stage">
+              <img id="u-slideshow-img" src="assets/images/pic1.png" alt="Kỷ niệm đôi ta">
+              <div class="u-slideshow-caption" id="u-slideshow-caption">Tỏ Tình — 05/10/2024 💚</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2.5: Vũ Trụ Ảnh (Google Drive Live Cloud Gallery) -->
+        <div class="ending-panel" id="ending-panel-universe">
+          <div class="universe-gallery-card">
+            <div class="universe-header">
+              <h2>🌌 Vũ Trụ Kỷ Niệm Của Chúng Mình 💖</h2>
+              <p class="universe-subtitle">Từng bức ảnh là một vì sao lấp lánh lưu giữ nụ cười và hành trình yêu thương của đôi ta ✨</p>
+              <a href="https://drive.google.com/drive/folders/1rOmxHJ9Q69EC5fNYqpyS-8u745X7WZIz?usp=sharing" target="_blank" class="drive-folder-badge">
+                <span>📁 Mở Google Drive Album Gốc</span> ↗
+              </a>
+            </div>
+            
+            <div class="universe-stats-row">
+              <div class="u-stat"><span class="u-icon">📸</span> <strong id="universe-photo-count">50+</strong> Khoảnh khắc</div>
+              <div class="u-stat"><span class="u-icon">💫</span> Trực tiếp từ Cloud</div>
+              <div class="u-stat"><span class="u-icon">💖</span> Vô hạn yêu thương</div>
+            </div>
+
+            <!-- 1-Tap Universe Filter Bar (Cycle 2) -->
+            <div class="u-universe-filters" id="u-universe-filters">
+              <button type="button" class="u-mini-pill active" data-ufilter="normal">✨ Tự Nhiên</button>
+              <button type="button" class="u-mini-pill" data-ufilter="pastel">🌸 Hồng Pastel</button>
+              <button type="button" class="u-mini-pill" data-ufilter="mint">💚 Xanh Mint</button>
+              <button type="button" class="u-mini-pill" data-ufilter="retro">🎞️ Film Cổ Điển</button>
+            </div>
+
+            <!-- Cycle 15: 1-Tap 4-Season Memory Spotlight -->
+            <div class="u-season-box" id="u-season-box">
+              <div class="u-season-pills" id="u-season-pills">
+                <button type="button" class="u-mini-pill u-season-btn active" data-season="spring">🌸 Xuân</button>
+                <button type="button" class="u-mini-pill u-season-btn" data-season="summer">☀️ Hạ</button>
+                <button type="button" class="u-mini-pill u-season-btn" data-season="autumn">🍂 Thu (05/10)</button>
+                <button type="button" class="u-mini-pill u-season-btn" data-season="winter">❄️ Đông (23/11)</button>
+              </div>
+              <div class="u-season-card" id="u-season-card">
+                <img id="u-season-img" src="assets/images/pic5.png" alt="Kỷ niệm theo mùa" loading="lazy">
+                <p id="u-season-text">🌸 Mùa Xuân (03/2024): Những tin nhắn đầu tiên đầy háo hức mở ra hành trình của hai đứa.</p>
+              </div>
+            </div>
+
+            <!-- Dynamic Cloud Image Wall -->
+            <div class="universe-grid" id="universe-grid">
+              <!-- Rendered dynamically by script.js with Drive direct links -->
+            </div>
+
+            <!-- Lightbox Modal for Fullscreen View -->
+            <div class="universe-lightbox hidden" id="universe-lightbox">
+              <button class="lightbox-close" id="lightbox-close">✕</button>
+              <button class="lightbox-nav prev" id="lightbox-prev">‹</button>
+              <div class="lightbox-content">
+                <img id="lightbox-img" src="" alt="Khoảnh khắc kỷ niệm">
+                <p class="lightbox-caption" id="lightbox-caption">Khoảnh khắc đáng nhớ của hai đứa 💕</p>
+              </div>
+              <button class="lightbox-nav next" id="lightbox-next">›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Love Hub -->
+        <div class="ending-panel" id="ending-panel-hub">
+          <!-- 🌸 LOVE HUB: Interactive Garden of Her Favorites 🌸 -->
+          <div class="love-hub-container" id="love-hub-container">
+            <!-- Modern Bento Mode Switcher -->
+            <div class="hub-view-mode-toggle">
+              <button class="view-mode-btn" id="view-mode-bento">🍱 Chế Độ Bento Grid</button>
+              <button class="view-mode-btn active" id="view-mode-tabs">📑 Chế Độ Từng Thẻ</button>
+            </div>
+
+            <!-- Modern Bento Grid Dashboard -->
+            <div class="bento-grid-container hidden" id="bento-grid-container">
+              <!-- Bento Card 1: Sinh Nhật & Bánh Kem (Span 2) -->
+              <div class="bento-card span-2 tilt-card" data-jump-tab="scratch">
+                <span class="bento-badge gold">🎂 Sự Kiện Đặc Biệt Hôm Nay</span>
+                <h4 class="bento-title">Sinh Nhật 19 Tuổi Của Em & Thổi Nến Ước Nguyện 🕯️</h4>
+                <p class="bento-desc">Hôm nay 23/11/2026, chàng trai Sirius đen kính vuông chúc cô gái nón hồng rạng rỡ nhất trần đời! Chiếc bánh kem dâu tây và ngọn nến đang chờ em thổi tắt.</p>
+                <div class="bento-footer">
+                  <span class="bento-meta">🎂 23/11/2026 ✦ Milestone 19</span>
+                  <span class="bento-action-btn">Cào Vé Sinh Nhật ➜</span>
+                </div>
+              </div>
+
+              <!-- Bento Card 2: Photobooth 4 Khung Ảnh -->
+              <div class="bento-card tilt-card" data-jump-tab="photobooth">
+                <span class="bento-badge pink">📸 Kỷ Niệm 4 Khung</span>
+                <h4 class="bento-title">Photobooth Hàn Quốc</h4>
+                <p class="bento-desc">Dải ảnh 4 ô tai mèo ngộ nghĩnh, viền pastel và sticker xinh xắn để lưu giữ trọn đời.</p>
+                <div class="bento-footer">
+                  <span class="bento-meta">4 Cú Bấm Kỷ Niệm</span>
+                  <span class="bento-action-btn">Xem Dải Ảnh ➜</span>
+                </div>
+              </div>
+
+              <!-- Bento Card 3: Shopee Express Quà Tặng -->
+              <div class="bento-card tilt-card" data-jump-tab="shopee">
+                <span class="bento-badge mint">🛵 Sirius Giao Hàng</span>
+                <h4 class="bento-title">Hộp Quà Shopee Express</h4>
+                <p class="bento-desc">Đơn hàng vô giá người nhận: Em Bé Nón Hồng, hoa khô mini và ví mã QR tình yêu.</p>
+                <div class="bento-footer">
+                  <span class="bento-meta">Đã Giao Thành Công</span>
+                  <span class="bento-action-btn">Mở Hộp Quà ➜</span>
+                </div>
+              </div>
+
+              <!-- Bento Card 4: Giấy Chứng Nhận Tình Yêu (Span 2) -->
+              <div class="bento-card span-2 tilt-card" data-jump-tab="receipt">
+                <span class="bento-badge pink">💍 Tình Yêu Bất Tử</span>
+                <h4 class="bento-title">Hóa Đơn & Giấy Chứng Nhận Đôi Lứa 📜</h4>
+                <p class="bento-desc">Đăng ký độc quyền: Sirius (06/09/2007) & Em Bé Nón Hồng (23/11/2007). Tổng thanh toán: Trọn đời chung đôi, miễn phí hoàn trả, bảo hành mãi mãi.</p>
+                <div class="bento-footer">
+                  <span class="bento-meta">Ký Tên: 05/10/2024</span>
+                  <span class="bento-action-btn">Xem Hóa Đơn ➜</span>
+                </div>
+              </div>
+
+              <!-- Bento Card 5: Khóa Tình Yêu 1314 -->
+              <div class="bento-card tilt-card" data-jump-tab="lock">
+                <span class="bento-badge gold">🔒 Móc Khóa Bờ Kè</span>
+                <h4 class="bento-title">Khóa Tình Yêu 1314</h4>
+                <p class="bento-desc">Khắc tên hai đứa bên cầu Phan Rí, vứt chìa khóa xuống biển để mãi mãi bên nhau.</p>
+                <div class="bento-footer">
+                  <span class="bento-meta">Mã PIN: 1314</span>
+                  <span class="bento-action-btn">Khắc Tên ➜</span>
+                </div>
+              </div>
+
+              <!-- Bento Card 6: Hộp Thời Gian -->
+              <div class="bento-card tilt-card" data-jump-tab="timecapsule">
+                <span class="bento-badge mint">⏳ Tương Lai Hẹn Ước</span>
+                <h4 class="bento-title">Hộp Thời Gian Gửi Em</h4>
+                <p class="bento-desc">Những tâm sự và lời hứa hẹn gửi gắm cho sinh nhật những năm tiếp theo.</p>
+                <div class="bento-footer">
+                  <span class="bento-meta">Năm 2026 - Mãi Mãi</span>
+                  <span class="bento-action-btn">Mở Hộp ➜</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hub-tabs">
+              <button class="hub-tab active" data-tab="scratch">🎰 Vé Cào</button>
+              <button class="hub-tab" data-tab="shopee">🛍️ Hộp Quà</button>
+              <button class="hub-tab" data-tab="photobooth">📸 Photobooth</button>
+              <button class="hub-tab" data-tab="vouchers">🎟️ Voucher</button>
+              <button class="hub-tab" data-tab="gacha">🎁 Hộp May Mắn</button>
+              <button class="hub-tab" data-tab="receipt">🧾 Hóa Đơn Tình Yêu</button>
+              <button class="hub-tab" data-tab="lock">🔒 Khóa Tình Yêu</button>
+              <button class="hub-tab" data-tab="mood">✨ Tâm Trạng</button>
+              <button class="hub-tab" data-tab="timecapsule">⏳ Hộp Thời Gian</button>
+              <button class="hub-tab" data-tab="playlist">🎶 Mixtape Đôi</button>
+              <button class="hub-tab" data-tab="bucketlist">🎯 Kế Hoạch 100 Việc</button>
+              <button class="hub-tab" data-tab="quiz">🧩 Đố Vui Hiểu Nhau</button>
+              <button class="hub-tab" data-tab="decor">🏠 Decor Phòng</button>
+            </div>
+            
+            <div class="hub-content-panels">
+              <!-- Sub-Panel 1: Scratch Card -->
+              <div class="hub-panel active" id="panel-scratch">
+                <div class="scratch-card-container">
+                  <p class="scratch-card-title">Cào để biết phần thưởng tình yêu! 🎰</p>
+                  <div class="scratch-card-wrapper" id="scratch-card-wrapper">
+                    <div class="scratch-card-message" id="scratch-card-message"></div>
+                    <canvas id="scratch-canvas"></canvas>
+                  </div>
+                  <button class="scratch-new-btn" id="scratch-new-btn">Cào thêm vé mới 🎰</button>
+                </div>
+              </div>
+              
+              <!-- Sub-Panel 2: Shopee Delivery Gift Box -->
+              <div class="hub-panel" id="panel-shopee">
+                <div class="shopee-tracker">
+                  <div class="shopee-header">
+                    <span class="shopee-logo">S</span>
+                    <span class="shopee-title">Shopee Express - Đơn hàng Tình Yêu</span>
+                  </div>
+                  <div class="shopee-status">
+                    <span class="status-dot green"></span>
+                    <span class="status-text">Đã giao hàng thành công bởi Sirius Express</span>
+                  </div>
+                  <div class="shopee-details">
+                    <p><strong>Người gửi:</strong> Chàng trai Sirius kính vuông 💚</p>
+                    <p><strong>Người nhận:</strong> Cô gái nón hồng đáng yêu 💗</p>
+                  </div>
+                </div>
+                
+                <div class="gift-box-wrapper">
+                  <div class="gift-box" id="shopee-gift-box">
+                    <div class="gift-box-lid"></div>
+                    <div class="gift-box-body"></div>
+                  </div>
+                  <button class="open-gift-btn" id="open-gift-btn">Mở Hộp Quà Màu Hồng 🎁</button>
+                  
+                  <div class="gift-contents hidden" id="gift-contents">
+                    <p class="gift-reveal-title">✨ Bên Trong Hộp Quà Tình Yêu ✨</p>
+                    <div class="gift-items-grid">
+                      <div class="gift-item">💐 Hoa khô mini</div>
+                      <div class="gift-item">🔑 Móc khóa handmade</div>
+                      <div class="gift-item">🎀 Cài tóc cài nơ</div>
+                      <div class="gift-item">💡 Đèn đom đóm</div>
+                      <div class="gift-item">🍬 Bánh kẹo ngọt</div>
+                      <div class="gift-item">🎞️ Hình ảnh kỷ niệm</div>
+                    </div>
+                    
+                    <div class="pink-wallet-container">
+                      <p class="wallet-hint">👇 Chạm để mở chiếc Ví Màu Hồng này nha 👇</p>
+                      <div class="pink-wallet" id="pink-wallet">
+                        <div class="wallet-flap"></div>
+                        <div class="wallet-body">
+                          <div class="heart-qr-frame">
+                            <div class="heart-shape">
+                              <img src="assets/heart-qr.png" alt="Mã QR Trái Tim" class="qr-img">
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Sub-Panel 3: Photobooth 4-Cut Frame -->
+              <div class="hub-panel" id="panel-photobooth">
+                <div class="photobooth-container">
+                  <p class="booth-title">Photobooth Kỷ Niệm 4 Khung Ảnh 📸</p>
+                  <div class="booth-layout">
+                    <div class="frame-colors">
+                      <button class="color-btn pink active" data-color="pink" title="Hồng Pastel"></button>
+                      <button class="color-btn mint" data-color="mint" title="Xanh Mint"></button>
+                      <button class="color-btn lavender" data-color="lavender" title="Tím Lavender"></button>
+                      <button class="color-btn yellow" data-color="yellow" title="Vàng Nắng"></button>
+                    </div>
+                    
+                    <div class="photobooth-strip frame-pink tilt-card" id="photobooth-strip">
+                      <div class="strip-header">💘 2026.10.05 💘</div>
+                      <div class="booth-slots">
+                        <div class="booth-slot" data-index="1">
+                          <div class="slot-image" style="background-image: url('assets/scene-01.png');"></div>
+                          <div class="slot-sticker-container"></div>
+                        </div>
+                        <div class="booth-slot" data-index="2">
+                          <div class="slot-image" style="background-image: url('assets/scene-05.png');"></div>
+                          <div class="slot-sticker-container"></div>
+                        </div>
+                        <div class="booth-slot" data-index="3">
+                          <div class="slot-image" style="background-image: url('assets/scene-07.png');"></div>
+                          <div class="slot-sticker-container"></div>
+                        </div>
+                        <div class="booth-slot" data-index="4">
+                          <div class="slot-image" style="background-image: url('assets/scene-08.png');"></div>
+                          <div class="slot-sticker-container"></div>
+                        </div>
+                      </div>
+                      <div class="strip-footer">LỜI HỨA TRỌN ĐỜI ✨</div>
+                    </div>
+                    
+                    <div class="booth-filter-selector">
+                      <p>Bộ lọc màu ảnh:</p>
+                      <div class="filter-buttons">
+                        <button class="booth-filter-btn active" data-filter="normal">Tự Nhiên</button>
+                        <button class="booth-filter-btn" data-filter="pastel">🌸 Pastel</button>
+                        <button class="booth-filter-btn" data-filter="retro">🎞️ Retro</button>
+                        <button class="booth-filter-btn" data-filter="mono">🖤 Trắng Đen</button>
+                        <button class="booth-filter-btn" data-filter="warm">🍓 Dâu Tây</button>
+                      </div>
+                    </div>
+
+                    <div class="sticker-selector">
+                      <p>Thêm sticker dễ thương:</p>
+                      <div class="sticker-buttons">
+                        <button class="sticker-btn" data-sticker="❤️">❤️</button>
+                        <button class="sticker-btn" data-sticker="🎀">🎀</button>
+                        <button class="sticker-btn" data-sticker="⭐">⭐</button>
+                        <button class="sticker-btn" data-sticker="🐱">🐱</button>
+                        <button class="sticker-btn" data-sticker="👑">👑</button>
+                        <button class="sticker-btn" data-sticker="✨">✨</button>
+                      </div>
+                      <button class="clear-stickers-btn" id="clear-stickers-btn">Xóa Sticker 🗑️</button>
+                      <button class="download-strip-btn" id="download-strip-btn">📸 Tải Dải Ảnh (PNG)</button>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Sub-Panel 4: Birthday Vouchers -->
+              <div class="hub-panel" id="panel-vouchers">
+                <div class="vouchers-container">
+                  <p class="vouchers-title">Phiếu Quà Tặng Sinh Nhật Của Anh 🎟️🎂</p>
+                  <div class="vouchers-list">
+                    <div class="love-voucher" id="voucher-1">
+                      <div class="voucher-left"><span class="voucher-emoji">🍲</span></div>
+                      <div class="voucher-separator"></div>
+                      <div class="voucher-right">
+                        <h3>Bữa Tiệc Sinh Nhật Lãng Mạn</h3>
+                        <p>Chàng trai Sirius bao trọn gói tiệc lẩu ấm áp mừng sinh nhật em yêu 🎂</p>
+                        <button class="redeem-btn" data-voucher="1">Sử Dụng Ngay 🎟️</button>
+                      </div>
+                    </div>
+                    
+                    <div class="love-voucher" id="voucher-2">
+                      <div class="voucher-left"><span class="voucher-emoji">🍰</span></div>
+                      <div class="voucher-separator"></div>
+                      <div class="voucher-right">
+                        <h3>Bánh Kem Dâu & Thổi Nến Ước Nguyện</h3>
+                        <p>Bánh kem dâu ngọt ngào, cùng anh thắp nến ước nguyện tuổi 19 🍓</p>
+                        <button class="redeem-btn" data-voucher="2">Sử Dụng Ngay 🎟️</button>
+                      </div>
+                    </div>
+                    
+                    <div class="love-voucher" id="voucher-3">
+                      <div class="voucher-left"><span class="voucher-emoji">🏍️</span></div>
+                      <div class="voucher-separator"></div>
+                      <div class="voucher-right">
+                        <h3>Chở Đi Dạo Sinh Nhật Bằng Sirius</h3>
+                        <p>Đội nón hồng vi vu bờ kè biển Phan Rí đón tuổi mới lộng gió 🌊</p>
+                        <button class="redeem-btn" data-voucher="3">Sử Dụng Ngay 🎟️</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Sub-Panel 5: TokiToki Love Gacha Machine -->
+              <div class="hub-panel" id="panel-gacha">
+                <div class="gacha-container">
+                  <div class="gacha-header">
+                    <span class="gacha-badge">TokiToki Love Machine ✨</span>
+                    <h3 class="gacha-title">Máy Quay Quà Trái Tim May Mắn 🎰</h3>
+                    <p class="gacha-desc">Vặn nút quay để rinh những viên kén tình yêu bất ngờ từ anh nhé!</p>
+                  </div>
+
+                  <div class="gacha-machine-wrapper">
+                    <div class="gacha-machine">
+                      <!-- Glass Dome with Bouncing Capsules -->
+                      <div class="gacha-dome" id="gacha-dome">
+                        <div class="gacha-capsule cap-1">💖</div>
+                        <div class="gacha-capsule cap-2">🌸</div>
+                        <div class="gacha-capsule cap-3">💌</div>
+                        <div class="gacha-capsule cap-4">✨</div>
+                        <div class="gacha-capsule cap-5">🎀</div>
+                        <div class="gacha-capsule cap-6">👑</div>
+                        <div class="gacha-capsule cap-7">🎁</div>
+                      </div>
+
+                      <!-- Control Dial / Crank -->
+                      <div class="gacha-body">
+                        <div class="gacha-coin-slot">
+                          <span class="coin-icon">🪙</span>
+                          <span class="coin-text">Xu Trái Tim: Miễn Phí</span>
+                        </div>
+                        <button class="gacha-crank-btn" id="gacha-crank-btn" title="Chạm để vặn quay">
+                          <span class="crank-knob">🔄</span>
+                          <span class="crank-text">VẶN QUAY QUÀ</span>
+                        </button>
+                      </div>
+
+                      <!-- Dispenser Outlet -->
+                      <div class="gacha-exit" id="gacha-exit">
+                        <div class="gacha-capsule-drop hidden" id="gacha-capsule-drop"></div>
+                      </div>
+                    </div>
+
+                    <!-- Revealed Secret Love Note Modal Card -->
+                    <div class="gacha-result-card hidden" id="gacha-result-card">
+                      <div class="result-capsule-anim" id="result-capsule-anim">🎁</div>
+                      <h4 class="result-prize-title" id="result-prize-title">Chúc Mừng Em Yêu!</h4>
+                      <p class="result-prize-text" id="result-prize-text">Bạn đã nhận được một điều bất ngờ!</p>
+                      <button class="gacha-again-btn" id="gacha-again-btn">Quay Thêm Quà Khác 🔄</button>
+                    </div>
+                  </div>
+
+                  <div class="gacha-history">
+                    <span class="history-title">Bộ Sưu Tập Đã Mở:</span>
+                    <div class="history-list" id="gacha-history-list">
+                      <span class="history-empty">Chưa có phần quà nào, hãy vặn quay ngay nha! 💕</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Sub-Panel 6: Viral Love Receipt (Hóa Đơn Sinh Nhật Đôi Ta) -->
+              <div class="hub-panel" id="panel-receipt">
+                <div class="receipt-container">
+                  <div class="receipt-header-banner">
+                    <span class="receipt-badge">Birthday Love Receipt 🧾🎂</span>
+                    <h3>Biên Lai Sinh Nhật Đôi Ta 23/11</h3>
+                    <p>Hóa đơn đặc biệt mừng sinh nhật tuổi 19 của em và kỷ niệm chặng đường đôi mình</p>
+                  </div>
+
+                  <div class="love-receipt-paper tilt-card" id="love-receipt-paper">
+                    <!-- Jagged top edge -->
+                    <div class="receipt-zigzag top"></div>
+                    
+                    <div class="receipt-store">
+                      <div class="receipt-logo">🎂 SIRIUS & NON HONG 🎂</div>
+                      <div class="receipt-branch">Chi Nhánh: Biển Phan Rí & Tiệc Sinh Nhật</div>
+                      <div class="receipt-date">NGÀY GIAO DỊCH: 23/11/2026 - SINH NHẬT ĐÔI TA</div>
+                      <div class="receipt-cashier">THU NGÂN: Chàng Trai Kính Vuông #0609</div>
+                      <div class="receipt-customer">KHÁCH VIP: Cô Gái Nón Hồng Dễ Thương #2311</div>
+                    </div>
+
+                    <div class="receipt-divider">------------------------------------------</div>
+
+                    <div class="receipt-table">
+                      <div class="receipt-row receipt-thead">
+                        <span>MẶT HÀNG</span>
+                        <span>SL</span>
+                        <span>ĐƠN GIÁ</span>
+                      </div>
+                      <div class="receipt-divider small">..........................................</div>
+                      <div class="receipt-row">
+                        <span>Bánh kem sinh nhật & Nến 🎂</span>
+                        <span>1</span>
+                        <span>VÔ GIÁ</span>
+                      </div>
+                      <div class="receipt-row">
+                        <span>Ôm ấm áp tuổi mới</span>
+                        <span>365</span>
+                        <span>0 VNĐ</span>
+                      </div>
+                      <div class="receipt-row">
+                        <span>Chở đi vi vu hóng gió biển</span>
+                        <span>1314</span>
+                        <span>MIỄN PHÍ</span>
+                      </div>
+                      <div class="receipt-row">
+                        <span>Dỗ dành khi em giận</span>
+                        <span>∞</span>
+                        <span>TRÁCH NHIỆM</span>
+                      </div>
+                      <div class="receipt-row">
+                        <span>Trái tim chân thành</span>
+                        <span>1</span>
+                        <span>TRỌN ĐỜI</span>
+                      </div>
+                    </div>
+
+                    <div class="receipt-divider">------------------------------------------</div>
+
+                    <div class="receipt-summary">
+                      <div class="receipt-row bold">
+                        <span>TỔNG CỘNG:</span>
+                        <span>100% HẠNH PHÚC</span>
+                      </div>
+                      <div class="receipt-row">
+                        <span>PHƯƠNG THỨC THANH TOÁN:</span>
+                        <span>BẰNG CẢ TRÁI TIM</span>
+                      </div>
+                      <div class="receipt-row">
+                        <span>TIỀN THỐI LẠI:</span>
+                        <span>0 (KHÔNG ĐỔI TRẢ)</span>
+                      </div>
+                    </div>
+
+                    <div class="receipt-barcode-box">
+                      <div class="receipt-barcode">
+                        ||| | |||| | ||| ||||| || ||| |||| | ||||| ||| | |||
+                      </div>
+                      <span class="barcode-num">SIRIUS-0609-LOVES-NONHONG-2311-1314</span>
+                    </div>
+
+                    <div class="receipt-footer">
+                      <p>✨ Cảm ơn quý khách đã chọn làm người yêu của anh! ✨</p>
+                      <p>Hóa đơn có giá trị vĩnh viễn, không áp dụng trả hàng 💖</p>
+                    </div>
+
+                    <!-- Jagged bottom edge -->
+                    <div class="receipt-zigzag bottom"></div>
+                  </div>
+
+                  <div class="receipt-actions">
+                    <button class="receipt-save-btn" id="receipt-save-btn">💾 Tải Hóa Đơn Về Máy (PNG)</button>
+                  </div>
+
+                </div>
+              </div>
+              
+              <!-- Sub-Panel 7: Love Lock Bridge (Cầu Khóa Tình Yêu Phan Rí) -->
+              <div class="hub-panel" id="panel-lock">
+                <div class="lock-container">
+                  <div class="lock-header">
+                    <span class="lock-badge">Love Lock Bridge 🔒✨</span>
+                    <h3>Khóa Chặt Trái Tim Bên Cầu Biển</h3>
+                    <p>Khắc tên hai đứa lên chiếc ổ khóa vàng và ném chìa khóa xuống biển sâu</p>
+                  </div>
+
+                  <div class="lock-interactive-box">
+                    <div class="love-padlock" id="love-padlock">
+                      <div class="padlock-shackle" id="padlock-shackle"></div>
+                      <div class="padlock-body">
+                        <div class="padlock-names">
+                          <span class="p-boy">Sirius 💚</span>
+                          <span class="p-heart">❤️</span>
+                          <span class="p-girl">Em Bé 💗</span>
+                        </div>
+                        <div class="padlock-date">05/10/2024 • 1314</div>
+                        <div class="padlock-keyhole"></div>
+                      </div>
+                    </div>
+
+                    <div class="lock-status-text" id="lock-status-text">Ổ khóa đang chờ em bấm để khóa chặt trọn đời! 🔑</div>
+
+                    <div class="lock-actions">
+                      <button class="lock-btn" id="lock-btn">
+                        <span class="lock-icon">🔒</span>
+                        <span class="lock-btn-text">KHÓA CHẶT TRÁI TIM & NÉM CHÌA</span>
+                      </button>
+                    </div>
+
+                    <!-- Ocean Wave Area for key dropping -->
+                    <div class="lock-ocean-area" id="lock-ocean-area">
+                      <div class="ocean-wave wave-1"></div>
+                      <div class="ocean-wave wave-2"></div>
+                      <div class="flying-key" id="flying-key">🔑</div>
+                      <div class="splash-ripples" id="splash-ripples"></div>
+                    </div>
+
+                    <div class="lock-vow hidden" id="lock-vow">
+                      <p>🌊 <em>"Chìa khóa đã được ném xuống biển sâu Phan Rí. Không ai có thể mở chiếc khóa tình yêu này ra nữa!"</em> 🌊</p>
+                      <div class="lock-serial-tag" id="lock-serial-tag">🏷️ BIỂN SỐ KHÓA: LOCK-SIRIUS-2311-1314</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-Panel 8: Daily Mood Meter (Tâm Trạng & Đơn Thuốc Yêu Thương) -->
+              <div class="hub-panel" id="panel-mood">
+                <div class="mood-container">
+                  <div class="mood-header">
+                    <span class="mood-badge">Daily Mood Tracker ✨</span>
+                    <h3>Hôm Nay Em Bé Cảm Thấy Thế Nào?</h3>
+                    <p>Chạm vào cảm xúc của em để nhận ngay "đơn thuốc ngọt ngào" từ anh nhé!</p>
+                  </div>
+
+                  <div class="mood-selector-grid">
+                    <button class="mood-card-btn" data-mood="happy">
+                      <span class="mood-icon">🥰</span>
+                      <span class="mood-name">Hạnh Phúc</span>
+                    </button>
+                    <button class="mood-card-btn" data-mood="tired">
+                      <span class="mood-icon">🥱</span>
+                      <span class="mood-name">Mệt Mỏi</span>
+                    </button>
+                    <button class="mood-card-btn" data-mood="sad">
+                      <span class="mood-icon">🥺</span>
+                      <span class="mood-name">Tủi Thân</span>
+                    </button>
+                    <button class="mood-card-btn" data-mood="angry">
+                      <span class="mood-icon">😤</span>
+                      <span class="mood-name">Đang Giận</span>
+                    </button>
+                    <button class="mood-card-btn" data-mood="miss">
+                      <span class="mood-icon">💭</span>
+                      <span class="mood-name">Nhớ Anh</span>
+                    </button>
+                  </div>
+
+                  <!-- Prescription Output Card -->
+                  <div class="mood-prescription-card hidden" id="mood-prescription-card">
+                    <div class="prescription-icon" id="prescription-icon">💌</div>
+                    <h4 class="prescription-title" id="prescription-title">Đơn Thuốc Dành Riêng Cho Em</h4>
+                    <p class="prescription-desc" id="prescription-desc">Hãy chọn tâm trạng bên trên nha!</p>
+                    <div class="prescription-footer">
+                      <span>Kê toa bởi: Chàng Trai Sirius 💚</span>
+                      <span>Hạn dùng: Uống ngay lập tức 💕</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-Panel 9: Time Capsule (Hộp Thời Gian Gửi Tương Lai) -->
+              <div class="hub-panel" id="panel-timecapsule">
+                <div class="timecapsule-container">
+                  <span class="hub-feature-badge">Time Capsule ⏳</span>
+                  <h3>Hộp Thư Gửi Bản Thân 1 Năm Sau</h3>
+                  <p>Viết một lá thư bí mật cho hai đứa vào sinh nhật tuổi 20 năm sau, thư sẽ được khóa chặt bằng niêm phong kỹ thuật số!</p>
+                  <div class="timecapsule-card">
+                    <div class="capsule-icon">📮</div>
+                    <p style="font-size: 0.84rem; color: #6b4d5e; margin-bottom: 10px;">Chạm chọn thông điệp để niêm phong vào Hộp Thời Gian:</p>
+                    <div class="u-tap-chips-grid" id="u-capsule-chips">
+                      <button type="button" class="u-tap-chip" data-capsule="Gửi hai đứa 1 năm sau: Mong tụi mình vẫn nắm tay nhau thật chặt và đi thêm thật nhiều chuyến xe Sirius cùng nhau 🛵💚">🛵 Chuyến xe Sirius 1 năm sau</button>
+                      <button type="button" class="u-tap-chip" data-capsule="Gửi Khánh Ngân tuổi 20: Chúc em luôn rạng rỡ, bình an và mãi là cô gái hạnh phúc nhất bên cạnh anh 🌸🎂">🎂 Lời chúc tuổi 20 rạng rỡ</button>
+                      <button type="button" class="u-tap-chip" data-capsule="Gửi tương lai của đôi ta: Dù có bận rộn thế nào, vẫn luôn dành cho nhau sự dịu dàng như ngày đầu 05/10/2024 💖">💖 Giữ mãi dịu dàng ngày đầu</button>
+                    </div>
+                    <textarea class="capsule-textarea" id="capsule-text" style="display: none;"></textarea>
+                    <button class="capsule-seal-btn" id="capsule-seal-btn" style="display: none;">🔒 Niêm Phong Vào Hộp Thời Gian</button>
+                    <div class="capsule-status hidden" id="capsule-status">
+                      ✨ Thư đã được niêm phong an toàn trong bộ nhớ! Sẽ mở khóa vào ngày <strong>23/11/2027</strong> 💕
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-Panel 10: Our Mixtape (Mixtape Đôi Nhạc Kỷ Niệm) -->
+              <div class="hub-panel" id="panel-playlist">
+                <div class="playlist-container">
+                  <span class="hub-feature-badge">Couple Mixtape 🎶</span>
+                  <h3>Giai Điệu Tình Yêu Của Hai Đứa</h3>
+                  <p>Những bản nhạc gắn liền với từng buổi hẹn hò, những chiều lộng gió Phan Rí</p>
+                  <div class="mixtape-cassette">
+                    <div class="cassette-tape">
+                      <div class="cassette-label">💖 SIRIUS & NON HONG - SIDE A 💖</div>
+                      <div class="cassette-wheels">
+                        <div class="wheel left"></div>
+                        <div class="wheel right"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mixtape-tracks">
+                    <div class="track-item active" data-track="1">
+                      <span class="track-num">01</span>
+                      <div class="track-meta">
+                        <strong>Love Sweet Love ♫</strong>
+                        <small>Giai điệu lúc anh ngỏ lời tỏ tình</small>
+                      </div>
+                      <span class="track-badge">Đang phát 🎵</span>
+                    </div>
+                    <div class="track-item" data-track="2">
+                      <span class="track-num">02</span>
+                      <div class="track-meta">
+                        <strong>Chiều Biển Phan Rí 🌊</strong>
+                        <small>Tiếng sóng và tiếng xe Sirius vi vu</small>
+                      </div>
+                      <span class="track-badge">Kỷ niệm</span>
+                    </div>
+                    <div class="track-item" data-track="3">
+                      <span class="track-num">03</span>
+                      <div class="track-meta">
+                        <strong>Một Đời Bên Em 💍</strong>
+                        <small>Lời hứa trọn đời của chàng trai kính vuông</small>
+                      </div>
+                      <span class="track-badge">Mãi mãi</span>
+                    </div>
+                  </div>
+
+                  <!-- 🎵 Playable Love Kalimba / Music Box -->
+                  <div class="kalimba-container">
+                    <div class="kalimba-title">🎵 Phím Đàn Tình Yêu & Sinh Nhật (Kalimba)</div>
+                    <div class="kalimba-subtitle">Chạm vào từng thanh phím để đàn giai điệu tặng nhau nhé!</div>
+                    <div class="kalimba-keys" id="kalimba-keys">
+                      <div class="kalimba-key" data-note="C4" data-freq="261.63">Đồ<br><small>C</small></div>
+                      <div class="kalimba-key" data-note="D4" data-freq="293.66">Rê<br><small>D</small></div>
+                      <div class="kalimba-key" data-note="E4" data-freq="329.63">Mi<br><small>E</small></div>
+                      <div class="kalimba-key" data-note="F4" data-freq="349.23">Pha<br><small>F</small></div>
+                      <div class="kalimba-key" data-note="G4" data-freq="392.00">Son<br><small>G</small></div>
+                      <div class="kalimba-key" data-note="A4" data-freq="440.00">La<br><small>A</small></div>
+                      <div class="kalimba-key" data-note="B4" data-freq="493.88">Si<br><small>B</small></div>
+                    </div>
+                    <button class="kalimba-auto-btn" id="kalimba-auto-btn">🎂 Tự Đàn Bài Happy Birthday</button>
+                  </div>
+
+                  <!-- 🌐 Online Music Streamer Section -->
+                  <div class="online-music-box">
+                    <div class="online-music-title">🌐 Kho Nhạc Trực Tuyến Miễn Phí (Apple Music API)</div>
+                    <div class="online-music-subtitle">Tìm bất kỳ bài hát nào em yêu thích để phát trực tiếp ngay trên trang web!</div>
+                    <button class="online-music-open-btn" id="open-music-api-btn">🔍 Mở Tìm Kiếm & Nghe Nhạc Online</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-Panel 11: 100 Things Bucket List (Kế Hoạch 100 Việc) -->
+              <div class="hub-panel" id="panel-bucketlist">
+                <div class="bucketlist-container">
+                  <span class="hub-feature-badge">Couple Bucket List 🎯</span>
+                  <h3>100 Điều Tụi Mình Nhất Định Phải Làm Cùng Nhau</h3>
+                  <p>Từng mục được đánh dấu là một cột mốc hạnh phúc của hai đứa mình!</p>
+                  <div class="bucket-progress-box">
+                    <span>Tiến độ hoàn thành: <strong id="bucket-count">3/8 việc</strong></span>
+                    <div class="bucket-bar"><div class="bucket-fill" style="width: 37.5%;"></div></div>
+                  </div>
+                  <div class="bucket-items-list" id="bucket-items-list">
+                    <label class="bucket-item completed">
+                      <input type="checkbox" checked disabled>
+                      <span>1. Đèo nhau đi dạo biển Phan Rí lúc hoàng hôn 🌅</span>
+                    </label>
+                    <label class="bucket-item completed">
+                      <input type="checkbox" checked disabled>
+                      <span>2. Cùng đi ăn lẩu full topping no căng bụng 🍲</span>
+                    </label>
+                    <label class="bucket-item completed">
+                      <input type="checkbox" checked disabled>
+                      <span>3. Chụp photobooth 4 khung ảnh làm kỷ niệm 📸</span>
+                    </label>
+                    <label class="bucket-item">
+                      <input type="checkbox" class="bucket-check">
+                      <span>4. Cùng đón giao thừa và ngắm pháo hoa bên nhau 🎆</span>
+                    </label>
+                    <label class="bucket-item">
+                      <input type="checkbox" class="bucket-check">
+                      <span>5. Anh tự tay vào bếp nấu một bữa thịnh soạn cho em 🍳</span>
+                    </label>
+                    <label class="bucket-item">
+                      <input type="checkbox" class="bucket-check">
+                      <span>6. Đi du lịch xa trên chiếc xe Sirius 🛵</span>
+                    </label>
+                    <label class="bucket-item">
+                      <input type="checkbox" class="bucket-check">
+                      <span>7. Cùng nuôi một chú mèo mướp dễ thương 🐱</span>
+                    </label>
+                    <label class="bucket-item">
+                      <input type="checkbox" class="bucket-check">
+                      <span>8. Cùng nhau già đi và nắm tay không buông 👵👴</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-Panel 12: Couple Quiz (Đố Vui Hiểu Nhau) -->
+              <div class="hub-panel" id="panel-quiz">
+                <div class="quiz-container">
+                  <span class="hub-feature-badge">Love Quiz 🧩</span>
+                  <h3>Em Có Hiểu Anh Không Nhỉ?</h3>
+                  <p>Trả lời 3 câu hỏi bí mật để kiểm tra mức độ thấu hiểu của hai đứa!</p>
+                  <div class="quiz-box" id="quiz-box">
+                    <div class="quiz-question" id="quiz-q-text">Câu 1: Chàng trai Sirius kính vuông thích điều gì nhất ở em?</div>
+                    <div class="quiz-options" id="quiz-options">
+                      <button class="quiz-opt-btn" data-correct="true">Nụ cười rạng rỡ và sự dịu dàng của em 💕</button>
+                      <button class="quiz-opt-btn" data-correct="false">Lúc em dỗi hờn bắt anh dỗ</button>
+                      <button class="quiz-opt-btn" data-correct="false">Lúc em giành ăn hết đồ của anh</button>
+                    </div>
+                    <div class="quiz-feedback hidden" id="quiz-feedback"></div>
+                  </div>
+
+                  <!-- 🔮 Couple Cosmic Synergy Radar -->
+                  <div class="cosmic-synergy-box">
+                    <div class="synergy-header">
+                      <span class="zodiac-badge boy">♍ Xử Nữ (Sirius 06/09)</span>
+                      <span class="synergy-heart">💘 99.9% 💘</span>
+                      <span class="zodiac-badge girl">♐ Nhân Mã (Nón Hồng 23/11)</span>
+                    </div>
+                    <div class="synergy-bar-track">
+                      <div class="synergy-bar-fill" style="width: 99.9%;">Độ Hòa Hợp Vũ Trụ: Tuyệt Đối</div>
+                    </div>
+                    <p class="synergy-quote">"Đất vững chãi của Xử Nữ nâng niu ngọn lửa tự do, rạng rỡ của Nhân Mã. Hai tâm hồn bù trừ hoàn hảo cho nhau một đời bình yên!"</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-Panel 13: Room Decor -->
+              <div class="hub-panel" id="panel-decor">
+                <div class="decor-container">
+                  <p class="decor-title">Góc Trang Trí Phòng Yêu Thương 🏠</p>
+                  <p class="decor-subtitle">Chạm vào đồ vật bên dưới để decor phòng ngủ của tụi mình nhé!</p>
+                  
+                  <div class="decor-area" id="decor-area">
+                    <div class="decor-room-wall"></div>
+                  </div>
+                  
+                  <div class="decor-toolbox">
+                    <button class="decor-item-btn" data-item="lights" data-emoji="💡">💡 Dây Đèn</button>
+                    <button class="decor-item-btn" data-item="polaroid" data-emoji="🖼️">🖼️ Ảnh Đôi</button>
+                    <button class="decor-item-btn" data-item="flower" data-emoji="💐">💐 Bình Hoa</button>
+                    <button class="decor-item-btn" data-item="star" data-emoji="⭐">⭐ Đèn Sao</button>
+                    <button class="decor-item-btn" data-item="balloon" data-emoji="🎈">🎈 Bóng Bay</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Mini Game Arcade (Thế Giới Game Đôi) -->
+        <div class="ending-panel" id="ending-panel-arcade">
+          <div class="arcade-card">
+            <h2>🎮 Mini Game: Bắt Trái Tim Yêu Thương</h2>
+            <p class="arcade-subtitle">Chạm hoặc di chuột điều khiển Giỏ Quà để hứng thật nhiều trái tim từ anh nhé!</p>
+            
+            <div class="game-stats-bar">
+              <span>Điểm: <strong id="game-score">0</strong></span>
+              <span>Thời gian: <strong id="game-timer">30s</strong></span>
+              <span>Kỷ lục: <strong id="game-highscore">0</strong></span>
+            </div>
+
+            <div class="game-canvas-wrapper" id="game-canvas-wrapper">
+              <div class="game-catcher" id="game-catcher">🧺</div>
+              <div class="game-start-overlay" id="game-start-overlay">
+                <button class="game-play-btn" id="game-play-btn">▶ Bắt Đầu Chơi (30 Giây)</button>
+              </div>
+            </div>
+
+            <div class="game-reward-note hidden" id="game-reward-note">
+              🎉 <strong>Chúc Mừng Em Bé!</strong> Em đã đạt <span id="final-score">0</span> điểm! Nhận ngay 1 voucher được anh cưng chiều 1 ngày! 💕
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Wish & Fireworks Celebration -->
+        <div class="ending-panel" id="ending-panel-wish">
+          <div class="wish-panel-card">
+            <h2>Gửi Điều Ước Tới Vũ Trụ 🌠</h2>
+            <p class="wish-panel-subtitle">Viết nên mong ước của em cho tương lai hai ta hoặc bắn pháo hoa trái tim rực rỡ!</p>
+
+            <!-- Interactive Starlight Constellation Sky -->
+            <div class="constellation-wrapper">
+              <canvas class="constellation-canvas" id="constellation-canvas"></canvas>
+              <div class="constellation-hint">✨ Chạm vào bầu trời đêm để thắp sáng các vì sao tình yêu ✨</div>
+            </div>
+
+            <div class="wish-panel-actions">
+              <button class="wish-btn" id="wish-btn">Ước một điều ước 🌠</button>
+              <button class="love-burst-btn" id="love-burst-btn" title="Bùng nổ yêu thương">💖 Pháo hoa trái tim 💖</button>
+              <button class="love-burst-btn" id="lantern-fly-btn" style="background: linear-gradient(135deg, #f59e0b, #d97706);" title="Thả đèn lồng ước nguyện">🏮 Thả Đèn Lồng 🏮</button>
+              <button type="button" class="love-burst-btn" id="u-shooting-star-btn" style="background: linear-gradient(135deg, #4f46e5, #ec4899);" title="Gọi mưa sao băng lung linh">🌠 Mưa Sao Băng 🌠</button>
+            </div>
+
+            <!-- 🌸 Cycle 39: 4 Lời Nguyện Ước Bốn Mùa -->
+            <div class="u-season-wishes-box" id="u-season-wishes-box">
+              <p style="font-size:0.84rem;font-weight:700;color:#4a2835;margin:14px 0 8px;">✨ Chạm để thắp sáng 4 lời nguyện ước bốn mùa của đôi ta:</p>
+              <div class="u-vp-grid" id="u-sw-grid">
+                <button type="button" class="u-vp-card"><span>🌸</span> Mùa Xuân: Cùng nhau đón năm mới bình an &amp; thật nhiều tiếng cười</button>
+                <button type="button" class="u-vp-card"><span>☀️</span> Mùa Hạ: Chở em trên chiếc Sirius đi qua những bãi biển nắng vàng</button>
+                <button type="button" class="u-vp-card"><span>🍂</span> Mùa Thu: Kỷ niệm thêm nhiều ngày 05/10 thật ngọt ngào bên nhau</button>
+                <button type="button" class="u-vp-card"><span>❄️</span> Mùa Đông: Mãi ấm áp bên cạnh sinh nhật 23/11 và Noel của em</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="special-date">Khởi đầu hạnh phúc từ hôm nay! 💖</p>
+    </div>
+
+    <!-- Memory Jar Note Popup -->
+    <div class="jar-popup-overlay hidden" id="jar-popup">
+      <div class="jar-note-card">
+        <div class="jar-note-sparkle">✨ 💌 ✨</div>
+        <p class="jar-note-content" id="jar-note-content"></p>
+        <button class="jar-note-next-btn" id="jar-note-next">Bốc thêm lá thư nữa 🌸</button>
+        <button class="jar-note-close-btn" id="jar-note-close">Cất hũ lời thương</button>
+      </div>
+    </div>
+
+    <!-- Wish Popup Form (1-Tap Constellation Chips) -->
+    <div class="wish-popup-overlay hidden" id="wish-popup">
+      <div class="wish-card">
+        <h2>Điều ước tình yêu 1-Chạm 💫</h2>
+        <p>Chạm vào một điều ước bên dưới để hóa thành sao băng gửi lên vũ trụ ngay lập tức:</p>
+        <div class="u-tap-chips-grid" id="u-wish-chips">
+          <button type="button" class="u-tap-chip" data-wish="Mong hai đứa luôn bình an, khỏe mạnh và cười thật nhiều bên nhau 🌟">🌟 Bình an &amp; hạnh phúc</button>
+          <button type="button" class="u-tap-chip" data-wish="Mong cùng nhau đi du lịch thật xa trên chiếc Sirius đen yêu thương 🛵">🛵 Đi thật xa cùng nhau</button>
+          <button type="button" class="u-tap-chip" data-wish="Mong mọi ước mơ của Khánh Ngân đều trở thành hiện thực 🌸">🌸 Mọi ước mơ của Ngân thành thật</button>
+          <button type="button" class="u-tap-chip" data-wish="Mong tình cảm của Đăng & Ngân mãi bền chặt qua bao mùa nữa 💖">💖 Mãi bền chặt 1314</button>
+        </div>
+        <textarea id="wish-input" style="display: none;"></textarea>
+        <div class="wish-popup-btns">
+          <button class="wish-cancel-btn" id="wish-cancel">Đóng</button>
+          <button class="wish-submit-btn" id="wish-submit" style="display: none;">Gửi lên trời sao 🌠</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🏹 Cupid Helper Overlay 🏹 -->
+    <div class="jar-popup-overlay hidden" id="cupid-overlay" style="z-index: 20000;">
+      <div class="jar-note-card" style="border: 2px solid var(--pink-400); background: rgba(255, 240, 245, 0.95); text-align: center;">
+        <div class="cupid-angel" style="font-size: 4rem; animation: cupid-float 3s ease-in-out infinite; display: inline-block;">👼🏹💖</div>
+        <h2 style="color: var(--pink-600); margin: 10px 0; font-family: var(--font-accent);">Cupid cứu trợ! 🏹</h2>
+        <p style="color: var(--pink-700); font-size: 0.95rem; line-height: 1.6; margin: 10px 0; font-family: var(--font-body);">
+          Hình như em yêu quên chìa khóa tình yêu mất rồi...<br>
+          Để thiên thần Cupid bắn tặng em mật mã nha!
+        </p>
+        <div class="cupid-gift" style="font-size: 1.2rem; font-weight: 700; background: rgba(255, 182, 193, 0.2); padding: 12px; border-radius: var(--radius-md); border: 1.5px dashed var(--pink-400); margin: 15px 0; color: var(--pink-600);">
+          Mật mã đúng: <span class="highlight-pin" style="font-size: 1.6rem; color: var(--pink-600); letter-spacing: 2px; text-shadow: 0 0 8px rgba(255, 20, 147, 0.3);">1314</span> 🔑
+        </div>
+        <button class="jar-note-next-btn" id="cupid-use-btn" style="background: linear-gradient(135deg, var(--pink-500), var(--pink-600)); color: white; width: 100%; border: none; padding: 12px; border-radius: var(--radius-md); font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4); font-family: var(--font-body);">
+          Dùng mật mã này ✨
+        </button>
+      </div>
+    </div>
+
+    <!-- 💖 GRAND SUCCESS OVERLAY 💖 -->
+    <div id="grand-success-overlay" class="hidden">
+      <div class="grand-success-content">
+        <div class="grand-success-heart">🎂👩‍❤️‍👨🎁</div>
+        <h1 class="grand-success-title">Chúc Mừng Sinh Nhật Em Yêu! 🎂💖</h1>
+        <p class="grand-success-subtitle">Hành trình tuổi 19 ngọt ngào và hạnh phúc trọn đời của hai chúng mình chính thức bắt đầu... 🌟</p>
+        <div class="grand-success-sparkles">✨ 🎂 🌸 💫 🍰 💖</div>
+      </div>
+    </div>
+
+    <canvas id="fireworks-canvas"></canvas>
+  </div>
+
+  <!-- 🖼️ 1-Tap Collage Lightbox Modal (Cycle 20) -->
+  <div class="u-lightbox hidden" id="u-collage-lightbox">
+    <div class="u-lightbox-card">
+      <button type="button" class="u-lb-close" id="u-lb-close">✕</button>
+      <img id="u-lb-img" src="assets/images/pic1.png" alt="Ảnh kỷ niệm">
+      <p id="u-lb-caption">Khoảnh khắc kỷ niệm</p>
+      <div class="u-lb-nav">
+        <button type="button" class="u-mini-pill" id="u-lb-prev">‹ Trước</button>
+        <button type="button" class="u-mini-pill" id="u-lb-next">Sau ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⬆️ 1-Tap Back to Top Pill (Cycle 19) -->
+  <button type="button" class="u-back-top-btn hidden" id="u-back-top-btn" title="Lên đầu trang">⬆️</button>
+
+  <!-- 🤖 FLOATING ANTIGRAVITY AI GUIDE (1-Tap Zero-Typing Assistant) -->
+  <button type="button" class="u-ai-guide-fab" id="u-ai-guide-fab" title="Trợ lý hướng dẫn Antigravity">
+    <span>✨</span> Hỏi Antigravity
+  </button>
+
+  <div class="u-ai-guide-panel hidden" id="u-ai-guide-panel">
+    <div class="u-ai-guide-header">
+      <div class="u-ai-guide-title">
+        <span>🤖</span>
+        <div>
+          <strong>Antigravity • Hướng Dẫn Viên</strong>
+          <small>Chạm câu hỏi để mình dẫn Ngân đi xem nha 🌸</small>
+        </div>
+      </div>
+      <div class="u-ai-guide-hdr-btns">
+        <button type="button" class="u-mini-pill" id="u-ai-voice-toggle" title="Bật/Tắt giọng đọc">🔊</button>
+        <button type="button" class="u-mini-pill" id="u-ai-guide-close">✕</button>
+      </div>
+    </div>
+
+    <div class="u-ai-guide-bubble" id="u-ai-guide-bubble">
+      Chào Khánh Ngân 🌸! Mình là <strong>Antigravity</strong> — chạm vào bất kỳ gợi ý nào bên dưới để mình giới thiệu hoặc đưa em tới góc tương ứng nhé!
+    </div>
+
+    <div class="u-tap-chips-grid u-ai-chips" id="u-ai-guide-chips">
+      <button type="button" class="u-tap-chip" data-ai-prompt="Giới thiệu tổng quan trang web này dành cho Khánh Ngân là gì?">🧭 Web này có gì hay?</button>
+      <button type="button" class="u-tap-chip" data-ai-prompt="Hướng dẫn cách mở khóa ngày sinh và mã PIN 1314">🔐 Cách mở khóa PIN?</button>
+      <button type="button" class="u-tap-chip" data-ai-action="movie" data-ai-prompt="Đưa Ngân đi xem Rạp Chiếu Phim Kỷ Niệm">🎬 Mở Phim Kỷ Niệm</button>
+      <button type="button" class="u-tap-chip" data-ai-action="ngan" data-ai-prompt="Góc nào dành riêng cho Ngân vui nhất?">🌸 Vào Vương Quốc Ngân</button>
+      <button type="button" class="u-tap-chip" data-ai-action="ourstory" data-ai-prompt="Kể lại ý nghĩa ngày kỷ niệm 05/10/2024 của Đăng và Ngân">💌 Kỷ niệm 05/10/2024</button>
+      <button type="button" class="u-tap-chip" data-ai-action="autotour" data-ai-prompt="Bật chế độ tự động tham quan toàn bộ trang web giúp Ngân">✨ Bật Tự Động Tham Quan</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SCRIPTS ═══════════════ -->
+  <script src="script.js?v=20260806-1845"></script>
+  <script src="unified-spaces.js?v=20261129"></script>
+</body>
+
+</html>

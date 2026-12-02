@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <!-- Warm Dreamy Bedroom Evening Sky -->
+    <linearGradient id="sky-12" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d0a27" />
+      <stop offset="30%" stop-color="#541341" />
+      <stop offset="65%" stop-color="#992857" />
+      <stop offset="88%" stop-color="#d6517a" />
+      <stop offset="100%" stop-color="#f7a8b8" />
+    </linearGradient>
+
+    <!-- Glowing Heart QR Box Radial -->
+    <radialGradient id="box-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="25%" stop-color="#ffe3a8" stop-opacity="0.9" />
+      <stop offset="55%" stop-color="#ff758f" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#541341" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Glow Filter -->
+    <filter id="glow-12" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="intense-glow">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1920" height="1080" fill="url(#sky-12)" />
+
+  <!-- Center Golden Firefly Glow Area -->
+  <circle cx="960" cy="540" r="500" fill="url(#box-glow)" />
+
+  <!-- Floating Firefly Fairy Lights in Bedroom -->
+  <g fill="#ffe066" filter="url(#intense-glow)">
+    <circle cx="320" cy="240" r="8" opacity="0.9" />
+    <circle cx="480" cy="180" r="12" opacity="0.85" />
+    <circle cx="750" cy="280" r="10" opacity="0.9" />
+    <circle cx="1180" cy="210" r="14" opacity="0.95" />
+    <circle cx="1450" cy="300" r="9" opacity="0.85" />
+    <circle cx="1680" cy="190" r="11" opacity="0.9" />
+    <circle cx="280" cy="720" r="10" opacity="0.8" />
+    <circle cx="1620" cy="750" r="13" opacity="0.85" />
+  </g>
+
+  <!-- Pink Gift Basket & Pink Wallet Unboxing Center Stage -->
+  <g transform="translate(960, 540)">
+    <!-- Shadow Below -->
+    <ellipse cx="0" cy="260" rx="380" ry="50" fill="#1f041b" opacity="0.6" filter="url(#glow-12)" />
+
+    <!-- Open Pink Woven Basket with Dried Flowers -->
+    <path d="M -300 80 Q 0 120 300 80 L 260 260 Q 0 290 -260 260 Z" fill="#ff85a1" stroke="#ffb3c6" stroke-width="4" />
+    <!-- Dried Flower Bouquet in Basket -->
+    <g fill="#ffc2d1" opacity="0.9">
+      <circle cx="-160" cy="30" r="45" fill="#f72585" />
+      <circle cx="-90" cy="0" r="50" fill="#7209b7" />
+      <circle cx="0" cy="-20" r="55" fill="#4895ef" />
+      <circle cx="100" cy="10" r="48" fill="#f72585" />
+      <circle cx="170" cy="40" r="42" fill="#ffb703" />
+    </g>
+
+    <!-- Pink Wallet Holding Heart QR Code (Center Piece) -->
+    <g transform="translate(0, -60)">
+      <!-- Open Pink Wallet Frame -->
+      <rect x="-160" y="-120" width="320" height="220" rx="20" fill="#ff4d6d" stroke="#ffe5ec" stroke-width="5" filter="url(#glow-12)" />
+      <rect x="-140" y="-100" width="280" height="180" rx="14" fill="#fff0f5" />
+
+      <!-- Glowing Heart-shaped QR Code Symbol inside Wallet -->
+      <g filter="url(#intense-glow)">
+        <!-- Heart Base -->
+        <path d="M 0 -40 C 0 -70, -50 -70, -50 -40 C -50 -10, 0 30, 0 30 C 0 30, 50 -10, 50 -40 C 50 -70, 0 -70, 0 -40 Z" fill="#ff0054" />
+        <!-- QR Pixel Grid inside Heart -->
+        <rect x="-24" y="-42" width="16" height="16" fill="#ffffff" rx="2" />
+        <rect x="8" y="-42" width="16" height="16" fill="#ffffff" rx="2" />
+        <rect x="-8" y="-20" width="16" height="16" fill="#ffffff" rx="2" />
+        <rect x="-20" y="-2" width="12" height="12" fill="#ffffff" rx="2" />
+        <rect x="8" y="-2" width="12" height="12" fill="#ffffff" rx="2" />
+      </g>
+
+      <!-- Date Tag "05/10" below QR -->
+      <rect x="-60" y="45" width="120" height="28" rx="14" fill="#ff4d6d" />
+      <text x="0" y="64" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">Love 💖</text>
+    </g>
+  </g>
+
+  <!-- Sparkles Floating Out of Wallet -->
+  <g filter="url(#glow-12)">
+    <path d="M 960 280 C 960 250, 930 250, 930 280 C 930 310, 960 340, 960 340 C 960 340, 990 310, 990 280 C 990 250, 960 250, 960 280 Z" fill="#ffd166" opacity="0.95" />
+    <path d="M 850 200 C 850 180, 830 180, 830 200 C 830 220, 850 240, 850 240 C 850 240, 870 220, 870 200 C 870 180, 850 180, 850 200 Z" fill="#ff758f" opacity="0.9" />
+    <path d="M 1070 220 C 1070 200, 1050 200, 1050 220 C 1050 240, 1070 260, 1070 260 C 1070 260, 1090 240, 1090 220 C 1090 200, 1070 200, 1070 220 Z" fill="#4cc9f0" opacity="0.9" />
+  </g>
+</svg>
